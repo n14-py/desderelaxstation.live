@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Masivo | Desde Relax Station</title>
+    <meta name="description" content="Archivo completo de artículos sobre Lofi, Ansiedad, Sueño y Productividad.">
+    <meta name="theme-color" content="#000000">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;1,300&family=Inter:wght@200;400;600;800&family=Space+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- ESTILOS CORE (NO TOCAR) --- */
+        :root {
+            --bg: #050505;
+            --card: #0a0a0a;
+            --text: #e0e0e0;
+            --muted: #666;
+            --accent: #fff;
+            --border: 1px solid #222;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+
+        /* HEADER FIJO */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(5,5,5,0.95); backdrop-filter: blur(10px);
+            border-bottom: var(--border); padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-weight: 900; letter-spacing: -1px; font-size: 1.2rem; }
+        .search-box {
+            position: relative; width: 40%; max-width: 500px;
+        }
+        .search-box input {
+            width: 100%; background: #111; border: 1px solid #333; padding: 10px 40px;
+            color: #fff; border-radius: 5px; font-family: 'Inter', sans-serif;
+        }
+        .search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #555; }
+
+        /* GRID DE ARTÍCULOS */
+        .container { max-width: 1200px; margin: 100px auto 50px; padding: 0 20px; }
+        .blog-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* TARJETA DE ARTÍCULO (DIV PURO) */
+        .blog-card {
+            background: var(--card); border: 1px solid #222; padding: 25px;
+            cursor: pointer; transition: transform 0.2s, border-color 0.2s;
+            display: flex; flex-direction: column; height: 350px; overflow: hidden;
+            position: relative;
+        }
+        .blog-card:hover { border-color: #555; transform: translateY(-5px); }
+        .card-cat { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: #888; text-transform: uppercase; margin-bottom: 10px; }
+        .card-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 15px; line-height: 1.3; color: #fff; }
+        .card-preview { font-size: 0.9rem; color: #aaa; line-height: 1.6; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
+        .read-btn { margin-top: auto; border-bottom: 1px solid #333; align-self: flex-start; font-size: 0.8rem; padding-bottom: 2px; }
+
+        /* LECTOR (OVERLAY) */
+        #reader-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #050505; z-index: 2000; overflow-y: auto;
+            padding: 50px 20px; display: none; /* Oculto por defecto */
+        }
+        .reader-content { max-width: 800px; margin: 0 auto; }
+        .close-btn { 
+            position: fixed; top: 20px; right: 20px; background: #fff; color: #000; 
+            padding: 10px 20px; border-radius: 30px; font-weight: bold; cursor: pointer; z-index: 2100;
+        }
+        .full-article-title { font-family: 'Merriweather', serif; font-size: 3rem; margin-bottom: 20px; line-height: 1.2; }
+        .full-article-body { font-family: 'Merriweather', serif; font-size: 1.1rem; color: #ccc; line-height: 1.8; margin-bottom: 50px; }
+        
+        /* DATA HIDDEN (Donde guardamos el texto completo en el HTML) */
+        .full-text-data { display: none; }
+
+        /* RECOMENDADOS */
+        .rec-section { border-top: 1px solid #333; padding-top: 40px; margin-top: 50px; }
+        .rec-title { font-family: 'Space Mono'; margin-bottom: 20px; color: #666; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">DESDE RELAX STATION <span style="font-weight:100; font-size:0.8em; color:#666;">BLOG</span></div>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" onkeyup="filterBlog()" placeholder="Buscar en 1.500 artículos...">
+        </div>
+        <a href="index.html" style="font-size:0.8rem; border:1px solid #444; padding:8px 15px; border-radius:4px;">VOLVER A RADIO</a>
+    </header>
+
+    <div id="reader-overlay">
+        <div class="close-btn" onclick="closeReader()">CERRAR X</div>
+        <div class="reader-content">
+            <div id="reader-cat" style="font-family:'Space Mono'; color:#666; margin-bottom:10px;">CATEGORÍA</div>
+            <h1 id="reader-title" class="full-article-title">Título</h1>
+            <div id="reader-body" class="full-article-body">Contenido...</div>
+            
+            <div class="rec-section">
+                <div class="rec-title">SIGUE LEYENDO</div>
+                <div class="blog-grid" id="rec-grid">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div style="text-align:center; margin-bottom:50px; border-bottom:1px solid #222; padding-bottom:30px;">
+            <h1 style="font-size:3rem; margin-bottom:10px;">Archivo de Conocimiento</h1>
+            <p style="color:#888;">Base de datos estática: 1.500 Entradas sobre Lofi, Ansiedad y Música.</p>
+        </div>
+
+        <div class="blog-grid" id="blogGrid">
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">29 DIC 2024 • HISTORIA</div>
+                <div class="card-title">El nacimiento de Desde Relax Station</div>
+                <div class="card-preview">Todo comenzó un 29 de diciembre en Paraguay. La idea era simple: crear un refugio digital contra el ruido del mundo moderno...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Fue en medio del calor de diciembre cuando decidimos lanzar la señal. Desde Relax Station no nació como un negocio, sino como una necesidad personal de encontrar paz. Al principio solo éramos una playlist, pero pronto nos dimos cuenta de que miles de personas buscaban lo mismo: un lugar seguro.</p>
+                    <h2>La filosofía detrás del proyecto</h2>
+                    <p>Queríamos evitar lo que hacen otras radios: anuncios estridentes, locutores gritando o música agresiva. Nuestra regla de oro es "Si no te ayuda a dormir o estudiar, no entra en la lista".</p>
+                    <p>Hoy, con nuestra señal 24/7, seguimos fieles a esa promesa.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SALUD MENTAL • ANSIEDAD</div>
+                <div class="card-title">¿Por qué el Lofi calma la ansiedad?</div>
+                <div class="card-preview">La ciencia explica que los ritmos repetitivos entre 70 y 90 BPM ayudan a regular el ritmo cardíaco y reducir el cortisol...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>La ansiedad a menudo proviene de una sobreestimulación sensorial. El cerebro está constantemente procesando amenazas potenciales. La música Lofi actúa como una "manta sónica".</p>
+                    <h2>Imperfecciones perfectas</h2>
+                    <p>El sonido del vinilo rasgando o la lluvia de fondo no son errores; son texturas que el cerebro asocia con nostalgia y seguridad. Esto reduce la respuesta de "lucha o huida" casi instantáneamente.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TÉCNICA DE ESTUDIO</div>
+                <div class="card-title">Método Pomodoro + Lofi: La guía definitiva</div>
+                <div class="card-preview">Combina bloques de 25 minutos de trabajo intenso con nuestra playlist "Concentración" para maximizar tu rendimiento...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Francesco Cirillo inventó el Pomodoro, pero nosotros lo perfeccionamos con música. El silencio total a veces puede ser tan distraído como el ruido. </p>
+                    <p>Recomendamos usar nuestra radio en volumen al 30% mientras activas tu temporizador. Cuando la música fluye, el tiempo vuela.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">MÚSICA • PRODUCCIÓN</div>
+                <div class="card-title">Cómo producimos nuestros temas originales</div>
+                <div class="card-preview">Desde "Murmullo Cian" hasta "Domingo de Neblina", descubre el proceso creativo detrás de nuestros éxitos...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>No usamos samples genéricos. Grabamos sonidos reales de lluvia en el patio, el sonido de una cafetera vieja o el viento golpeando la ventana. Luego, añadimos acordes de jazz suaves.</p>
+                    <p>Cada canción en Desde Relax Station tiene un pedazo de nuestra vida cotidiana impregnado en ella.</p>
+                </div>
+            </div>
+
+            <div class="card-cat" style="display:none">HIDDEN_SEARCH_TAG: SLEEP</div> <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SUEÑO • INSOMNIO</div>
+                <div class="card-title">Rutina nocturna para dormir en 10 minutos</div>
+                <div class="card-preview">Deja el celular, apaga las luces azules y sintoniza nuestra frecuencia. Te enseñamos a desconectar...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El insomnio suele ser culpa de la "rumiación mental" (pensar demasiado). La música ambiental ocupa esa parte del cerebro que quiere pensar, permitiendo que el resto se relaje.</p>
+                    <p>Prueba esto esta noche: Pon la radio, cierra los ojos y visualiza que estás en una cabaña bajo la lluvia.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">VIDA ESTUDIANTIL</div>
+                <div class="card-title">Sobreviviendo a la semana de exámenes finales</div>
+                <div class="card-preview">Consejos prácticos para no colapsar. Hidratación, descansos y la playlist correcta son tus mejores aliados...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Sabemos lo que se siente. Las 3 AM, cafeína en las venas y tres libros abiertos. No estás solo. Miles de estudiantes están escuchando la misma canción que tú ahora mismo.</p>
+                    <p>Recuerda: Tu salud mental vale más que una nota. Descansa 5 minutos por cada hora.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">CURIOSIDADES</div>
+                <div class="card-title">¿Qué significa "Lofi"?</div>
+                <div class="card-preview">Low Fidelity (Baja Fidelidad). Originalmente un defecto, ahora una estética buscada por millones...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>En los años 50, Lofi era un insulto para grabaciones de mala calidad. Hoy, es un abrazo cálido. La perfección digital del Pop moderno cansa al oído; el Lofi lo descansa.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">BIENESTAR</div>
+                <div class="card-title">El poder del Ruido Marrón vs Ruido Blanco</div>
+                <div class="card-preview">¿Sabías que el ruido marrón (frecuencias bajas) es mejor para la concentración profunda que el blanco?...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El ruido blanco es como una estática de TV (shhh). El ruido marrón es como una cascada lejana o un trueno grave (rrumm). En Desde Relax Station preferimos el espectro marrón/rosado porque es menos agresivo para sesiones largas.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">DESDE RELAX STATION</div>
+                <div class="card-title">Nuestra comunidad en números</div>
+                <div class="card-preview">Más de 3.000 suscriptores, millones de minutos reproducidos y una familia que crece cada día...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Gracias. Simplemente gracias. Ver crecer este canal desde cero ha sido el viaje más gratificante. Cada comentario de "esto me ayudó a aprobar" nos da energía para seguir.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">REFLEXIÓN</div>
+                <div class="card-title">La soledad acompañada</div>
+                <div class="card-preview">Escuchar radio en vivo te conecta con otros sin necesidad de hablar. Es la compañía perfecta para introvertidos...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Hay una magia especial en saber que, mientras escuchas ese piano suave, alguien en Japón y alguien en Brasil están escuchando lo mismo. Es una conexión invisible.</p>
+                </div>
+            </div>
+            
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">AMBIENTE</div>
+                <div class="card-title">Sonidos de Lluvia: ¿Por qué nos gustan tanto?</div>
+                <div class="card-preview">El "Efecto Pluvius". Evolutivamente, la lluvia significaba que los depredadores no salían a cazar. Seguridad pura...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Nuestros ancestros dormían mejor cuando llovía. Ese instinto sigue en tu ADN. Por eso nuestros tracks siempre tienen una capa de lluvia de fondo.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PRODUCTIVIDAD</div>
+                <div class="card-title">Deja de hacer Multitasking</div>
+                <div class="card-preview">Hacer una cosa a la vez con música de fondo es 3 veces más eficiente que intentar hacer todo junto...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>El cerebro no puede hacer dos cosas a la vez, solo cambia rápido entre ellas. Eso cansa. Enfócate en una sola tarea y deja que la música lleve el ritmo.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">NOTICIAS</div>
+                <div class="card-title">Lanzamiento del álbum "Silencio del Espacio"</div>
+                <div class="card-preview">Ya disponible en Spotify. Una exploración sonora de sintetizadores y vacíos cósmicos...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Este álbum es diferente. Menos beats, más ambiente. Ideal para dormir o meditar. Buscalo en nuestra discografía.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TECNOLOGÍA</div>
+                <div class="card-title">Auriculares vs Altavoces: ¿Qué es mejor?</div>
+                <div class="card-preview">Para Lofi, recomendamos altavoces para llenar la habitación, pero auriculares para concentración profunda...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Si quieres sentirte en una burbuja, usa audífonos con cancelación de ruido. Si quieres ambientar tu casa, unos buenos altavoces con bajos suaves son ideales.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ANSIEDAD</div>
+                <div class="card-title">Respiración 4-7-8</div>
+                <div class="card-preview">Una técnica simple para combinar con nuestra radio y detener un ataque de pánico en minutos...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Inhala en 4 segundos, mantén 7, exhala en 8. Hazlo mientras escuchas "Reloj de Nubes". Es magia fisiológica.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ANSIEDAD • TÉCNICAS</div>
+                <div class="card-title">La regla del 3-3-3 para ataques de pánico</div>
+                <div class="card-preview">Una técnica de "grounding" inmediata: Mira 3 cosas, escucha 3 sonidos, mueve 3 partes de tu cuerpo...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Cuando sientes que pierdes el control, tu cerebro necesita volver al presente. La regla 3-3-3 obliga a tus sentidos a reconectar con la realidad física.</p>
+                    <h2>Cómo hacerlo con Lofi</h2>
+                    <p>1. Mira 3 objetos en tu habitación.<br>2. Escucha 3 sonidos en nuestra radio (el beat, la lluvia, el piano).<br>3. Mueve tus dedos, tus tobillos y tu cuello.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTUDIO • CIENCIA</div>
+                <div class="card-title">Ondas Alfa: El estado cerebral perfecto</div>
+                <div class="card-preview">Tu cerebro emite diferentes frecuencias. Descubre cómo la música a 8-12 Hz induce el estado Alfa para memorizar mejor...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El estado Alfa es ese punto dulce entre estar despierto y estar dormido. Es donde ocurre la "super-memoria". Nuestra música está ecualizada para potenciar estas frecuencias.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">HISTORIA LOFI</div>
+                <div class="card-title">Nujabes: El padrino del Lofi Hip Hop</div>
+                <div class="card-preview">Antes de las radios de YouTube, existía un productor japonés que mezcló Jazz con Hip Hop y cambió la historia...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Jun Seba, conocido como Nujabes, falleció trágicamente en 2010, pero su legado vive en cada beat que escuchas en Desde Relax Station. Él nos enseñó que la melancolía puede ser hermosa.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">REFLEXIÓN</div>
+                <div class="card-title">Está bien no estar bien</div>
+                <div class="card-preview">Un recordatorio para esos días grises. La productividad tóxica nos dice que siempre debemos estar felices. Nosotros no...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Hay días en los que solo necesitas mirar el techo y escuchar música triste. Y eso es completamente válido. No te fuerces a ser productivo hoy.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SUEÑO</div>
+                <div class="card-title">Parálisis del sueño: Dejando el miedo atrás</div>
+                <div class="card-preview">Si alguna vez despertaste sin poder moverte, sabes lo aterrador que es. Aquí te explicamos por qué sucede...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Es un fallo en la "matrix" del sueño REM. Tu mente despierta antes que tu cuerpo. Mantén la calma, respira y recuerda que pasará en unos segundos.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PRODUCTIVIDAD</div>
+                <div class="card-title">El "Flow State" explicado</div>
+                <div class="card-preview">Ese momento en que pierdes la noción del tiempo y el trabajo sale solo. ¿Cómo entrar en la zona a voluntad?...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>El estado de flujo requiere un equilibrio entre habilidad y desafío. Si la tarea es muy difícil, te ansías. Si es muy fácil, te aburres. La música ayuda a mantener ese equilibrio.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">DESDE RELAX STATION</div>
+                <div class="card-title">¿Por qué usamos blanco y negro?</div>
+                <div class="card-preview">Nuestra estética monocromática no es casualidad. El color estimula, el blanco y negro calma...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Queremos reducir tu carga cognitiva visual. Internet es un carnaval de colores neón y notificaciones rojas. Aquí descansan tus ojos.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTUDIO</div>
+                <div class="card-title">La Técnica Feynman</div>
+                <div class="card-preview">Aprende cualquier cosa explicándola como si se la enseñaras a un niño de 5 años. Simplificar es entender...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Albert Einstein decía: "Si no puedes explicarlo de forma sencilla, no lo entiendes lo suficientemente bien". Usa esta técnica en tu próximo examen.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">MEDITACIÓN</div>
+                <div class="card-title">Mindfulness para escépticos</div>
+                <div class="card-preview">No necesitas inciensos ni mantras. Meditar es simplemente observar tus pensamientos sin juzgarlos...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Imagina que tus pensamientos son autos pasando por una carretera. Tú estás sentado en la orilla viendo cómo pasan. Eso es meditar. No intentes detener el tráfico.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">CULTURA</div>
+                <div class="card-title">¿Por qué siempre hay anime en el Lofi?</div>
+                <div class="card-preview">La conexión entre Studio Ghibli y los beats relajantes. Una nostalgia por una infancia que quizás no tuviste...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>La "Lofi Girl" estudiando es un icono, inspirado en la película "Susurros del Corazón". Representa la soledad tranquila del estudiante moderno.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">NATURALEZA</div>
+                <div class="card-title">Shinrin-yoku: Baños de bosque</div>
+                <div class="card-preview">La práctica japonesa de sanar paseando entre árboles. Traemos esa atmósfera a nuestros sonidos...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Los árboles emiten fitoncidas que mejoran nuestro sistema inmune. Si no puedes ir al bosque, cierra los ojos y escucha nuestro track "Bosque en Modo Avión".</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TECNOLOGÍA</div>
+                <div class="card-title">Desintoxicación de Dopamina</div>
+                <div class="card-preview">¿Sientes que no puedes concentrarte más de 10 segundos? Tu cerebro es adicto al scroll infinito...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Intenta pasar 1 hora sin pantallas (solo audio). Al principio te sentirás ansioso/a, es el síndrome de abstinencia digital. Luego, vendrá la paz.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTUDIO</div>
+                <div class="card-title">Flashcards: El sistema de Leitner</div>
+                <div class="card-preview">Cómo usar tarjetas de memoria y la repetición espaciada para hackear tu cerebro antes del examen...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>No estudies todo todos los días. Repasa lo que fallas hoy, y lo que ya sabes repásalo en 3 días. El sistema de cajas de Leitner es infalible.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SUEÑO</div>
+                <div class="card-title">La temperatura ideal para dormir</div>
+                <div class="card-preview">La ciencia dice que 18°C es la temperatura perfecta. Si hace calor, el cuerpo no entra en sueño profundo...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Tu cuerpo necesita bajar su temperatura central para iniciar el sueño. Una habitación fresca y una manta pesada son la mejor medicina.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">MÚSICA</div>
+                <div class="card-title">El secreto de los 90 BPM</div>
+                <div class="card-preview">El ritmo del corazón humano en reposo se sincroniza con el ritmo del Boom Bap clásico...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Es biología básica. Si escuchas música rápida, tu corazón acelera. Si escuchas Lofi lento, tu corazón frena.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ANSIEDAD SOCIAL</div>
+                <div class="card-title">Cómo sobrevivir a una presentación</div>
+                <div class="card-preview">Tips para hablar en público cuando eres introvertido. La preparación es el 90% del éxito...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Nadie nota que te tiemblan las manos tanto como tú. Respira. Habla lento. El silencio no es malo, es una pausa dramática.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PRODUCTIVIDAD</div>
+                <div class="card-title">La regla de los 2 minutos</div>
+                <div class="card-preview">Si algo toma menos de 2 minutos, hazlo YA. No lo anotes, no lo pienses. Hazlo...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Esta simple regla de GTD (Getting Things Done) evita que se acumulen pequeñas tareas que luego generan ansiedad masiva.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">LOFI LORE</div>
+                <div class="card-title">Casetes vs Vinilos vs Digital</div>
+                <div class="card-preview">La guerra de los formatos. Por qué el sonido "sucio" del casete es el rey del género Lofi...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>El "hiss" de la cinta magnética llena el espectro de frecuencias altas de forma suave, actuando como un ruido blanco natural.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">BIENESTAR</div>
+                <div class="card-title">Journaling: Escribir para sanar</div>
+                <div class="card-preview">Sacar los pensamientos de tu cabeza y ponerlos en papel libera memoria RAM mental...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>No necesitas ser escritor. Solo escribe "Hoy me siento..." y deja que salga todo. Quémalo después si quieres, pero sácalo.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTUDIO</div>
+                <div class="card-title">Active Recall (Recuerdo Activo)</div>
+                <div class="card-preview">Leer y subrayar es pasivo. Cerrar el libro e intentar recordar es activo. Es más difícil, pero funciona...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>El cerebro es un músculo. Si no te cuesta esfuerzo recordar, no estás aprendiendo, solo estás reconociendo información.</p></div>
+            </div>
+            
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">HISTORIA</div>
+                <div class="card-title">El origen del "Study Girl"</div>
+                <div class="card-preview">Cómo un GIF en bucle se convirtió en el símbolo de una generación de estudiantes solitarios...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Representa la perseverancia. Ella nunca termina de estudiar, pero siempre está tranquila. Es el ideal estoico moderno.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SUEÑO</div>
+                <div class="card-title">Melatonina y pantallas</div>
+                <div class="card-preview">La luz azul de tu celular le dice a tu cerebro que es mediodía. Por eso no puedes dormir...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Usa filtros de luz nocturna o, mejor aún, escucha nuestra radio con la pantalla apagada 1 hora antes de dormir.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">REFLEXIÓN</div>
+                <div class="card-title">La belleza de la rutina</div>
+                <div class="card-preview">En un mundo caótico, tener rituales pequeños (café, música, estudio) es un acto de rebelión...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>La rutina no es aburrida, es estructura. La estructura reduce la ansiedad porque sabes qué esperar.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">MÚSICA</div>
+                <div class="card-title">Jazz Hop: La fusión elegante</div>
+                <div class="card-preview">Cuando el piano de Miles Davis conoce el beat de J Dilla. Analizamos este subgénero...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>Es sofisticado pero callejero. Perfecto para trabajar en proyectos creativos o diseño gráfico.</p></div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ANSIEDAD</div>
+                <div class="card-title">Síndrome del Impostor</div>
+                <div class="card-preview">"No soy tan bueno como creen". Spoiler: Todos sentimos eso. Incluso los expertos...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data"><p>El síndrome del impostor es señal de que estás creciendo y saliendo de tu zona de confort. Abrázalo.</p></div>
+            </div>
+
+
+
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TEORÍA MUSICAL</div>
+                <div class="card-title">El secreto de los Acordes Séptima Mayor (Maj7)</div>
+                <div class="card-preview">¿Por qué el Lofi suena nostálgico pero feliz a la vez? La respuesta está en la armonía del Jazz...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Si alguna vez te has preguntado por qué una canción de Lofi te hace sentir que extrañas un lugar en el que nunca has estado, la culpa es del acorde <strong>Maj7 (Séptima Mayor)</strong>. En la teoría musical, un acorde mayor suena "feliz" y uno menor suena "triste". Pero el Maj7 es un híbrido complejo.</p>
+                    <h2>La ambigüedad emocional</h2>
+                    <p>Al agregar una séptima nota a un acorde mayor, se crea una tensión suave. No es disonante, pero tampoco es completamente estable. Esta "inestabilidad suave" es lo que el cerebro interpreta como <strong>nostalgia</strong> o melancolía esperanzadora. Es el sonido de un atardecer: el día se acaba (tristeza), pero fue un buen día (felicidad).</p>
+                    <p>En Desde Relax Station, el 90% de nuestras composiciones utilizan progresiones ii-V-I enriquecidas con estas séptimas para mantener tu cerebro en ese estado de "trance emocional" perfecto para estudiar.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">CIENCIA DEL SUEÑO</div>
+                <div class="card-title">Ciclos Ultradianos: No estudies más de 90 minutos</div>
+                <div class="card-preview">Tu cerebro no es una máquina lineal. Descubre cómo funcionan los ciclos de energía y por qué fallas después de 2 horas...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>A menudo escuchamos sobre los Ritmos Circadianos (ciclos de 24 horas), pero para la productividad, los reyes son los <strong>Ritmos Ultradianos</strong>. Nathan Kleitman, investigador del sueño, descubrió que el cuerpo humano opera en ciclos de actividad de 90 a 120 minutos, seguidos de un periodo de "valle" o descanso de 20 minutos.</p>
+                    <h2>La señal de alerta</h2>
+                    <p>Cuando llevas 90 minutos estudiando intensamente, empiezas a sentir inquietud, hambre o ganas de mirar el celular. No es falta de disciplina; es tu biología gritando que el ciclo terminó.</p>
+                    <ul>
+                        <li><strong>Fase 1 (0-20 min):</strong> Calentamiento mental.</li>
+                        <li><strong>Fase 2 (20-90 min):</strong> Pico de rendimiento (Flow State).</li>
+                        <li><strong>Fase 3 (+90 min):</strong> Caída de neurotransmisores.</li>
+                    </ul>
+                    <p>Ignorar esto lleva al "Síndrome de la Neblina Mental". La próxima vez, pon tu alarma a los 90 minutos y para obligatoriamente, aunque sientas que puedes seguir.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">NEUROCIENCIA</div>
+                <div class="card-title">El "Suspiro Fisiológico": Hackear la ansiedad en 2 segundos</div>
+                <div class="card-preview">Una técnica respiratoria descubierta en los años 30 y popularizada por Stanford para bajar el estrés al instante...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Cuando estás estresado, los sacos de aire de tus pulmones (alvéolos) colapsan y el dióxido de carbono se acumula en tu sangre, disparando la alarma de pánico en la amígdala cerebral. La forma más rápida de revertir esto no es "pensar positivo", sino usar la mecánica de tus pulmones.</p>
+                    <h2>Cómo hacerlo</h2>
+                    <p>Se llama <strong>Suspiro Fisiológico</strong> y consiste en:</p>
+                    <ol>
+                        <li>Inhala profundamente por la nariz hasta llenar los pulmones.</li>
+                        <li>Sin soltar el aire, haz una <strong>segunda inhalación corta y brusca</strong> (para abrir los alvéolos colapsados).</li>
+                        <li>Exhala muy lentamente por la boca (durante 6-8 segundos).</li>
+                    </ol>
+                    <p>Repite esto 3 veces. Estudios del Huberman Lab demuestran que es la herramienta farmacológica natural más potente para reducir la ansiedad en tiempo real.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">CULTURA DIGITAL</div>
+                <div class="card-title">La Historia de "Lofi Girl": El ícono de una generación</div>
+                <div class="card-preview">¿Quién es la chica que estudia eternamente? Desde los derechos de autor de Studio Ghibli hasta convertirse en leyenda...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Antes conocida como "ChilledCow", el canal de radio más famoso de YouTube comenzó usando un GIF de la película "Susurros del Corazón" (Whisper of the Heart) de Studio Ghibli. El personaje era Shizuku Tsukishima. Sin embargo, en 2017, por problemas de derechos de autor, el canal fue eliminado brevemente.</p>
+                    <h2>El renacimiento</h2>
+                    <p>El creador, Dimitri, contrató al artista colombiano <strong>Juan Pablo Machado</strong> para crear una versión original. Machado diseñó a la chica que conocemos hoy: audífonos grandes, mirando a la izquierda, gato en la ventana, lloviendo afuera.</p>
+                    <p>Se ha convertido en el símbolo universal de la perseverancia tranquila. Ella nunca termina la tarea, nunca se gradúa, pero nunca se rinde. Es la compañera perfecta para la soledad del estudiante moderno.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">AUDIOFILIA</div>
+                <div class="card-title">Frecuencias Binaurales: ¿Realidad o Placebo?</div>
+                <div class="card-preview">Analizamos la ciencia detrás de los "Binaural Beats" y cómo pueden sincronizar tus hemisferios cerebrales...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Los pulsos binaurales son una ilusión auditiva. Si pones un tono de 400 Hz en tu oído izquierdo y uno de 410 Hz en el derecho, tu cerebro no escucha dos sonidos; "inventa" un tercer sonido fantasma de 10 Hz (la diferencia).</p>
+                    <p>Lo fascinante es que 10 Hz corresponde a la frecuencia de las <strong>Ondas Alfa</strong> (relajación alerta). La teoría sugiere que el cerebro tiende a sincronizar su actividad eléctrica con este ritmo fantasma (Frequency Following Response).</p>
+                    <p>Para que funcionen, <strong>es obligatorio usar auriculares estéreo</strong>. En Desde Relax Station, muchas de nuestras pistas nocturnas tienen capas binaurales Theta (4-7 Hz) ocultas en la mezcla para inducir sueño profundo.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">FILOSOFÍA</div>
+                <div class="card-title">Estoicismo para Estudiantes: La Dicotomía del Control</div>
+                <div class="card-preview">Marco Aurelio escucharía Lofi. Cómo aplicar filosofía antigua para reducir el estrés antes de un examen...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>La ansiedad académica suele venir de preocuparse por el resultado (la nota), algo que no controlas al 100%. El profesor puede estar de mal humor, el examen puede ser injusto.</p>
+                    <h2>Enfócate en el proceso</h2>
+                    <p>Epicteto enseñaba la <strong>Dicotomía del Control</strong>: Hay cosas que dependen de nosotros (nuestro esfuerzo, nuestras horas de estudio) y cosas que no (la nota final, la opinión de los demás).</p>
+                    <p>Tu única tarea es dominar lo que depende de ti. Si estudiaste a conciencia y aun así repruebas, tu mente debe estar tranquila porque hiciste tu parte. El Lofi es la banda sonora de este enfoque tranquilo y disciplinado.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">HÁBITOS</div>
+                <div class="card-title">El poder del "Deep Work" (Trabajo Profundo)</div>
+                <div class="card-preview">Basado en el libro de Cal Newport. Por qué 2 horas de concentración valen más que 8 horas de distracción...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El "Trabajo Profundo" es la capacidad de concentrarse sin distracciones en una tarea cognitivamente exigente. Es un superpoder en la economía del siglo XXI, donde la mayoría de la gente vive en un estado de fragmentación constante (email, WhatsApp, Slack).</p>
+                    <p>La fórmula es: <strong>Trabajo Produccido = (Tiempo Gastado) x (Intensidad de Concentración)</strong>.</p>
+                    <p>Si tu intensidad es baja (mirando el celular cada 5 minutos), necesitas muchísimas horas para lograr poco. Si subes la intensidad al máximo (Deep Work), puedes terminar tu jornada a las 2 PM. Nuestra radio está diseñada para ser el "muro de sonido" que protege esa intensidad.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">VISIÓN</div>
+                <div class="card-title">La Regla 20-20-20 para la Fatiga Visual</div>
+                <div class="card-preview">Si te arden los ojos al estudiar, no es solo cansancio, es daño. Cómo prevenir la miopía digital...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El ojo humano no evolucionó para mirar una pantalla brillante a 30 cm de distancia durante 8 horas. El músculo ciliar se espasma, causando dolores de cabeza y visión borrosa.</p>
+                    <p>Los oftalmólogos recomiendan la regla 20-20-20:</p>
+                    <ul>
+                        <li>Cada <strong>20 minutos</strong>,</li>
+                        <li>Mira algo a <strong>20 pies de distancia</strong> (6 metros),</li>
+                        <li>Durante <strong>20 segundos</strong>.</li>
+                    </ul>
+                    <p>Esto relaja el enfoque del ojo. Usa las pausas entre canciones de nuestra playlist para mirar por la ventana. Tu "yo" del futuro te lo agradecerá.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TÉCNICA DE AUDIO</div>
+                <div class="card-title">¿Qué es el Sidechain y por qué tu cabeza se mueve sola?</div>
+                <div class="card-preview">Ese efecto de "bombeo" o succión en la música Lofi es la clave del groove. Te explicamos cómo funciona...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El <strong>Sidechain Compression</strong> es una técnica donde el volumen de la música (piano, cuerdas, bajo) se reduce automáticamente cada vez que golpea el bombo (Kick) de la batería.</p>
+                    <p>Esto crea un efecto de "respiración" rítmica. En el Lofi Hip Hop, este efecto suele ser exagerado intencionalmente (pumping). Biológicamente, esto imita un latido fuerte o una respiración profunda, lo que ayuda a sincronizar tu cuerpo con el ritmo lento de la canción, induciendo relajación física.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PSICOLOGÍA DEL COLOR</div>
+                <div class="card-title">¿Por qué las luces LED violetas ayudan a relajarse?</div>
+                <div class="card-preview">La estética "Vaporwave" y Lofi siempre usa morados y azules. No es solo moda, es biología...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>La iluminación influye directamente en nuestro estado de ánimo. La luz blanca fría (tipo oficina) suprime la melatonina y nos pone en alerta. La luz roja/cálida no afecta la melatonina pero puede ser intensa.</p>
+                    <p>El color violeta o azul profundo (en baja intensidad) se asocia cultural y psicológicamente con el crepúsculo, el momento justo antes de la noche total. Es una señal evolutiva de que el día de trabajo ha terminado y es seguro descansar. Por eso nuestra web usa fondos oscuros con toques de neón suave.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">MINIMALISMO DIGITAL</div>
+                <div class="card-title">Monk Mode: La tendencia de productividad extrema de 2026</div>
+                <div class="card-preview">Desconectar para reconectar. Qué es el "Modo Monje" y por qué los CEOs de Silicon Valley lo practican...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El "Monk Mode" (Modo Monje) no es religión, es disciplina. Se trata de comprometerse a un período de tiempo (generalmente 21 a 90 días) donde eliminas todas las distracciones no esenciales para enfocarte en una sola meta masiva.</p>
+                    <h2>El Protocolo Estándar</h2>
+                    <ul>
+                        <li><strong>0 Alcohol y Sustancias:</strong> Claridad mental total.</li>
+                        <li><strong>30 min de Meditación diaria:</strong> Entrenamiento del lóbulo frontal.</li>
+                        <li><strong>Sin Redes Sociales:</strong> Borrar Instagram, TikTok y X del celular.</li>
+                        <li><strong>Deep Work + Lofi:</strong> 4 horas de trabajo profundo al día sin interrupciones.</li>
+                    </ul>
+                    <p>En Desde Relax Station, proporcionamos la banda sonora para esas 4 horas críticas. Es una práctica dura, pero los resultados en 3 meses equivalen a 1 año de trabajo normal.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TECH & ASMR</div>
+                <div class="card-title">Por qué los Teclados Mecánicos suenan tan bien con Lofi</div>
+                <div class="card-preview">El sonido "Thocky" de un teclado custom es el ASMR definitivo para programadores y escritores...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Hay una intersección enorme entre la comunidad de Lofi y la de Teclados Mecánicos. ¿La razón? El ritmo.</p>
+                    <p>Escribir en un teclado con switches lubricados (como los Gateron Oil Kings o Boba U4T) crea una percusión suave que, a menudo, se sincroniza con los 80-90 BPM de nuestras canciones.</p>
+                    <h2>La Psicología del "Click"</h2>
+                    <p>El feedback táctil y auditivo le confirma a tu cerebro que "el trabajo se está haciendo". Es una recompensa de dopamina instantánea por cada letra escrita. Si te cuesta escribir ese ensayo, prueba cambiar tu teclado de membrana por uno mecánico y pon nuestra radio de fondo.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">NUTRICIÓN CEREBRAL</div>
+                <div class="card-title">Cafeína y Creatividad: La ventana de los 90 minutos</div>
+                <div class="card-preview">Tomar café al despertar es un error. Aprende a sincronizar tu taza con tus niveles de cortisol...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>La mayoría de la gente toma café apenas abre los ojos. Gran error. Al despertar, tu cuerpo libera cortisol naturalmente para activarte. Si le agregas cafeína, generas tolerancia y ansiedad innecesaria.</p>
+                    <h2>El Protocolo Huberman</h2>
+                    <p>Espera <strong>90 a 120 minutos después de despertar</strong> antes de tomar tu primera taza. Esto permite que la adenosina (la molécula del sueño) se limpie naturalmente de tu sistema. Así evitarás el famoso "bajón" de la tarde (2 PM crash). Tu sesión de estudio será estable y sin temblores.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">AUDIOFILIA</div>
+                <div class="card-title">El mito de los 432 Hz: ¿Realidad o Marketing?</div>
+                <div class="card-preview">Se dice que es la "frecuencia del universo". Analizamos la física detrás de esta afinación alternativa...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>La afinación estándar de la música moderna es A=440 Hz. Sin embargo, existe una teoría conspirativa y espiritual que dice que A=432 Hz es matemáticamente consistente con la geometría del universo y cura enfermedades.</p>
+                    <h2>La Verdad</h2>
+                    <p>Científicamente, no hay evidencia de que 432 Hz cure el cáncer. PERO, musicalmente, bajar la afinación 8 Hz hace que las cuerdas de los instrumentos estén menos tensas, produciendo un sonido más cálido, grave y con más resonancia.</p>
+                    <p>En el Lofi, a menudo bajamos el tono (pitch down) de los samples, no por magia, sino porque las frecuencias graves son menos fatigantes para el oído en sesiones largas de escucha.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">MÉTODO ANALÓGICO</div>
+                <div class="card-title">Bullet Journaling: Orden en el caos</div>
+                <div class="card-preview">Ryder Carroll creó este sistema para su déficit de atención. Solo necesitas un cuaderno y un bolígrafo...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El Bullet Journal (BuJo) no se trata de hacer dibujos bonitos con marcadores caros (aunque puedes hacerlo). Se trata de "Rapid Logging": capturar tareas y pensamientos a la velocidad de la luz.</p>
+                    <p>La clave es el índice y los símbolos:</p>
+                    <ul>
+                        <li><strong>(•)</strong> Tarea</li>
+                        <li><strong>(x)</strong> Tarea completada</li>
+                        <li><strong>(>)</strong> Tarea migrada a mañana</li>
+                        <li><strong>(-)</strong> Nota / Pensamiento</li>
+                    </ul>
+                    <p>Al escribir a mano, activas el Sistema de Activación Reticular (RAS) de tu cerebro, haciendo que sea más probable que recuerdes y completes la tarea.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SUEÑO</div>
+                <div class="card-title">¿Eres Búho o Alondra? Respeta tu Cronotipo</div>
+                <div class="card-preview">La sociedad premia a los madrugadores, pero biológicamente quizás estás diseñado para la noche...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Tu cronotipo (si eres nocturno o diurno) es genético, determinado por el gen PER3. No puedes cambiarlo, solo luchar contra él o adaptarte.</p>
+                    <p>Si eres un "Búho", tu pico de creatividad puede ser a las 11 PM. No te sientas culpable por dormir hasta tarde si tu horario lo permite. Muchos de nuestros oyentes en Desde Relax Station son "Búhos" que encuentran en la madrugada el silencio que el día les niega.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ARTE & DISEÑO</div>
+                <div class="card-title">La diferencia entre Vaporwave, Synthwave y Lofi</div>
+                <div class="card-preview">A menudo se confunden, pero son bestias muy diferentes. Una guía rápida de estética visual y sonora...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <ul>
+                        <li><strong>Synthwave:</strong> Neon, años 80, autos deportivos, persecuciones, atardeceres digitales naranjas y morados. Sonido rápido y electrónico.</li>
+                        <li><strong>Vaporwave:</strong> Sátira del capitalismo de los 90, estatuas romanas, Windows 95, centros comerciales abandonados. Sonido lento y distorsionado.</li>
+                        <li><strong>Lofi Hip Hop:</strong> Anime japonés, colores tierra y pastel, lluvia, habitaciones desordenadas, gatos. Sonido orgánico y acústico.</li>
+                    </ul>
+                    <p>Nosotros somos 100% Lofi, aunque a veces coqueteamos con la paleta de colores del Synthwave.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">GADGETS</div>
+                <div class="card-title">Lentes de Luz Azul: ¿Funcionan?</div>
+                <div class="card-preview">Analizamos si vale la pena gastar $50 en unas gafas para computadora o si es puro efecto placebo...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>La respuesta corta: Ayudan con el sueño, pero no tanto con la fatiga visual. Los lentes bloquean el espectro azul que suprime la melatonina.</p>
+                    <p>Si estudias de noche en una tablet o laptop, son obligatorios para poder dormir después. Si estudias de día, no son tan necesarios. Pero, psicológicamente, ponértelos puede ser un ritual que le dice a tu cerebro: "Es hora de trabajar serio".</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TÉCNICA MENTAL</div>
+                <div class="card-title">La técnica "Box Breathing" de los Navy SEALs</div>
+                <div class="card-preview">Cómo los soldados de élite calman su pulso antes de una misión. Úsalo antes de un examen final...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Imagina una caja. Cada lado son 4 segundos:</p>
+                    <ol>
+                        <li>Inhala en 4 seg (sube por el lado de la caja).</li>
+                        <li>Aguanta el aire 4 seg (cruza la tapa).</li>
+                        <li>Exhala en 4 seg (baja por el otro lado).</li>
+                        <li>Aguanta sin aire 4 seg (cruza la base).</li>
+                    </ol>
+                    <p>Hacer esto durante 2 minutos reinicia el sistema nervioso parasimpático. Es imposible estar en pánico mientras controlas tu respiración de esta manera.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">EMOCIONES</div>
+                <div class="card-title">La Paradoja de la Música Triste</div>
+                <div class="card-preview">¿Por qué nos gusta escuchar música triste cuando estamos tristes? No es masoquismo, es homeóstasis...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Escuchar música alegre cuando estás deprimido se siente falso y genera rechazo cognitivo. La música triste, en cambio, valida tus emociones. Te dice: "Te entiendo".</p>
+                    <p>Al sentirte comprendido por la música, el cerebro libera prolactina (hormona del consuelo), lo que paradójicamente te hace sentir mejor. El Lofi a menudo camina en esa línea de tristeza reconfortante.</p>
+                </div>
+            </div>
+
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">DECORACIÓN & SETUP</div>
+                <div class="card-title">Biofilia: Por qué necesitas una planta en tu escritorio</div>
+                <div class="card-preview">No es solo estética. Estudios de la NASA demuestran que ver verde reduce la fatiga mental...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>La "Hipótesis de la Biofilia" sugiere que los humanos tenemos una tendencia innata a buscar conexiones con la naturaleza. En un entorno de estudio cerrado, tu cerebro se estresa subconscientemente.</p>
+                    <p>Agregar una simple <strong>Sansevieria (Lengua de Suegra)</strong> o un <strong>Pothos</strong> no solo purifica el aire de toxinas como el formaldehído, sino que reduce la presión arterial al mirarla. Si no puedes cuidar una planta real, incluso una artificial o un fondo de pantalla de bosque ayuda.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">BIOHACKING</div>
+                <div class="card-title">Yerba Mate vs Café: La batalla de la concentración</div>
+                <div class="card-preview">Por qué muchos programadores están cambiando el espresso por el mate. Analizamos la "mateína"...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El café te da un pico de energía seguido de un choque (crash). La Yerba Mate, en cambio, contiene cafeína pero también teobromina (como el chocolate) y teofilina.</p>
+                    <p>Esta combinación crea un estado de alerta más suave y prolongado, sin los temblores o la ansiedad del café fuerte. Además, el ritual de cebar el mate obliga a hacer micro-pausas mentales que refrescan la atención.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">GESTIÓN DEL CONOCIMIENTO</div>
+                <div class="card-title">Zettelkasten: Cómo tomar notas como un genio</div>
+                <div class="card-preview">El sociólogo Niklas Luhmann escribió 70 libros usando este sistema de "cajas de notas". Olvida los cuadernos lineales...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El problema de los cuadernos normales es que las ideas se pierden. El método Zettelkasten conecta ideas entre sí como una red neuronal.</p>
+                    <h2>Cómo funciona</h2>
+                    <p>En lugar de escribir por temas, escribes "átomos" de información (una idea por tarjeta) y las etiquetas con un código que la vincula a otra tarjeta relacionada. Herramientas como Obsidian o Roam Research digitalizan esto, creando un "segundo cerebro".</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTOICISMO</div>
+                <div class="card-title">Memento Mori: El recordatorio definitivo</div>
+                <div class="card-preview">"Recuerda que morirás". Suena macabro, pero es la herramienta de motivación más potente que existe...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Steve Jobs se miraba al espejo cada mañana y preguntaba: "Si hoy fuera el último día de mi vida, ¿querría hacer lo que voy a hacer hoy?".</p>
+                    <p>Tener presente la finitud de la vida elimina el miedo al fracaso, la vergüenza y la procrastinación. Si el tiempo es limitado, ¿por qué gastarlo scrolleando en TikTok? Usa esa urgencia para estudiar lo que amas.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ERGONOMÍA</div>
+                <div class="card-title">Tu silla te está matando (y cómo arreglarlo)</div>
+                <div class="card-preview">Sentarse es el nuevo fumar. Cómo configurar tu silla para evitar el dolor lumbar crónico...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>La regla de los 90 grados es vital: Codos a 90°, caderas a 90°, rodillas a 90°. Si tus pies no tocan el suelo, necesitas un reposapiés.</p>
+                    <p>Lo más importante: La pantalla debe estar a la altura de tus ojos. Si miras hacia abajo (cuello de texto), añades 20kg de presión a tus cervicales, lo que reduce el flujo sanguíneo al cerebro y causa dolores de cabeza tensionales.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">CURIOSIDADES</div>
+                <div class="card-title">¿Por qué amamos el sonido de los Cafés?</div>
+                <div class="card-preview">El "Efecto Cafetería". Un nivel moderado de ruido ambiental (70 decibeles) mejora la creatividad...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El silencio total puede ser intimidante. El ruido de fondo de una cafetería (platos, murmullos) provee suficiente distracción para que el cerebro subconsciente se ocupe, permitiendo que el consciente se enfoque en ideas abstractas.</p>
+                    <p>En nuestra radio, a menudo mezclamos grabaciones de campo de cafeterías de París o Tokio para replicar este fenómeno psicosocial.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ANTI-PROCRASTINACIÓN</div>
+                <div class="card-title">La Regla de los 5 Segundos (Mel Robbins)</div>
+                <div class="card-preview">Tienes una ventana de 5 segundos antes de que tu cerebro te convenza de no hacer algo...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Cuando tengas el impulso de estudiar o levantarte, cuenta regresivamente: 5-4-3-2-1 y MUÉVETE.</p>
+                    <p>Contar al revés interrumpe el patrón de pensamiento habitual y activa la corteza prefrontal. Es un "reinicio" manual para tu sistema operativo mental.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">GADGETS</div>
+                <div class="card-title">Kindle vs Libros de Papel</div>
+                <div class="card-preview">Para retención de memoria, el papel gana. Para lectura extensiva, el Kindle domina. El veredicto...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El cerebro crea "mapas topográficos" de lo que lee. Recuerdas que un dato estaba "arriba a la derecha, a mitad del libro". El Kindle destruye esa topografía.</p>
+                    <p>Recomendación: Usa papel para libros de texto y estudio difícil. Usa digital para novelas y lectura recreativa.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PSICOLOGÍA</div>
+                <div class="card-title">El Efecto Spotlight (Foco)</div>
+                <div class="card-preview">Deja de pensar que todos te miran. Nadie te está juzgando tanto como tú crees...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Sufrimos ansiedad social porque creemos que somos el centro del universo. La realidad es liberadora: todos están demasiado preocupados por sus propios defectos como para notar los tuyos.</p>
+                    <p>Si cometes un error en clase o en el trabajo, la gente lo olvidará en 5 minutos. Relájate.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTUDIO</div>
+                <div class="card-title">Mind Mapping (Mapas Mentales)</div>
+                <div class="card-preview">Cómo Tony Buzan revolucionó el aprendizaje usando colores y ramas en lugar de listas...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El cerebro piensa en imágenes y asociaciones, no en listas verticales. Un mapa mental imita la estructura de una neurona.</p>
+                    <p>Coloca el tema central en el medio y ramifica. Usa colores. Dibujar tu estudio aumenta la retención en un 40% comparado con solo escribir.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">HÁBITOS</div>
+                <div class="card-title">Eat That Frog (Trágate ese sapo)</div>
+                <div class="card-preview">Mark Twain dijo: "Si tienes que tragarte un sapo, hazlo a primera hora de la mañana"...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El "sapo" es esa tarea difícil y fea que estás evitando. Si la haces primero, el resto del día será fácil en comparación. Si la dejas para después, cargarás con la ansiedad de tener que hacerla durante todo el día.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">VIDEOJUEGOS & RELAX</div>
+                <div class="card-title">Por qué amamos Stardew Valley y Animal Crossing</div>
+                <div class="card-preview">Los "Cozy Games" y el Lofi comparten el mismo ADN: Baja apuesta, alta recompensa emocional...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Vivimos en un mundo de alta presión. Estos juegos ofrecen un espacio donde el fracaso no existe. Solo riegas plantas y hablas con vecinos. Es terapia digital, igual que nuestra música.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">NEUROCIENCIA</div>
+                <div class="card-title">Neuroplasticidad: Puedes cambiar tu cerebro</div>
+                <div class="card-preview">No eres "malo para las matemáticas". Tu cerebro simplemente no ha formado esas conexiones aún...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Hasta hace poco se creía que el cerebro adulto era fijo. Falso. Puedes crear nuevas autopistas neuronales a cualquier edad.</p>
+                    <p>La clave es la repetición y el enfoque intenso. La frustración que sientes al aprender algo nuevo es, químicamente, la señal de que la neuroplasticidad está ocurriendo.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">DESCANSAR</div>
+                <div class="card-title">La Siesta de Café (Nappuccino)</div>
+                <div class="card-preview">El truco científico para despertar con turbo: Toma café e inmediatamente duerme 20 minutos...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>La cafeína tarda 20 minutos en llegar al cerebro. Si duermes esos 20 minutos, limpias la adenosina naturalmente. Al despertar, la cafeína golpea justo cuando estás fresco. Es doble potencia.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">CREATIVIDAD</div>
+                <div class="card-title">Morning Pages (Páginas Matutinas)</div>
+                <div class="card-preview">El ejercicio de Julia Cameron: Escribe 3 páginas a mano de flujo de conciencia cada mañana...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>No es arte, es limpieza. Escribes tus quejas, tus miedos, tu lista de compras. Al sacar la "basura mental" temprano, dejas espacio para que la creatividad fluya durante el día.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">DIGITAL</div>
+                <div class="card-title">Acumulación Digital (Digital Hoarding)</div>
+                <div class="card-preview">¿Tienes 5.000 capturas de pantalla y 200 pestañas abiertas? Eso te está causando ansiedad...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El desorden digital ocupa espacio mental. Dedica un "Domingo de Limpieza" para borrar archivos, organizar carpetas y cerrar pestañas. Tu computadora irá más rápido, y tu mente también.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TÉCNICA</div>
+                <div class="card-title">La Ley de Parkinson Inversa</div>
+                <div class="card-preview">No esperes a la fecha límite. Crea fechas límite falsas para terminar antes y tener tiempo libre real...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Si el examen es el viernes, finge que es el miércoles. Estudia como si fuera el final. Cuando llegue el miércoles habrás terminado, y tendrás 2 días de repaso relajado sin pánico.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">LOFI HISTORY</div>
+                <div class="card-title">J Dilla: El hombre que humanizó la batería</div>
+                <div class="card-preview">Por qué los beats de Lofi no están cuantizados (no son perfectos) y por qué eso es crucial...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>J Dilla desactivaba la corrección de tiempo en su MPC. Tocaba la batería "un poco tarde" o "un poco temprano" (swing). Ese error humano es lo que hace que la música tenga "soul" y no suene robótica.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">HIDRATACIÓN</div>
+                <div class="card-title">Tu cerebro es 73% agua</div>
+                <div class="card-preview">Una deshidratación del 2% reduce tu capacidad cognitiva en un 20%. Bebe agua ahora...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>La niebla mental a menudo es solo sed. Si tienes dolor de cabeza al estudiar, toma un vaso de agua antes de tomar una pastilla. Mantén una botella en tu escritorio siempre.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTILO DE VIDA</div>
+                <div class="card-title">Escencialismo: Menos pero mejor</div>
+                <div class="card-preview">No se trata de hacer más cosas, sino de hacer solo las cosas correctas. Aprende a decir NO...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Greg McKeown define el Esencialismo como la búsqueda disciplinada de menos. Si no es un "SÍ" rotundo, entonces es un "NO". Aplica esto a tus compromisos sociales y académicos.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PSICOLOGÍA</div>
+                <div class="card-title">Efecto Zeigarnik</div>
+                <div class="card-preview">Por qué recuerdas mejor las tareas incompletas que las completadas (y cómo eso causa insomnio)...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Tu cerebro mantiene abiertos los "bucles" de tareas sin terminar. Para dormir bien, escribe una lista de "To-Do" para mañana. Al escribirla, el cerebro considera que el problema está "atendido" y te deja descansar.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ILUMINACIÓN</div>
+                <div class="card-title">Monitor Lightbar (Barra de luz)</div>
+                <div class="card-preview">El accesorio de escritorio más infravalorado. Por qué necesitas luz sobre tu teclado, no en tus ojos...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Las barras de luz (como la BenQ ScreenBar) iluminan tu espacio de trabajo sin crear reflejos en la pantalla. Esto reduce drásticamente el contraste entre la pantalla brillante y la mesa oscura, salvando tu vista.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">IDIOMAS</div>
+                <div class="card-title">Input Comprensible (Stephen Krashen)</div>
+                <div class="card-preview">La mejor forma de aprender inglés no es estudiar gramática, sino sumergirse en contenido...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Escucha podcasts, mira series y lee en el idioma que aprendes, aunque solo entiendas el 60%. Tu cerebro es una máquina de reconocer patrones y rellenará los huecos naturalmente.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">EMOCIONES</div>
+                <div class="card-title">Validación Emocional</div>
+                <div class="card-preview">Deja de decirte "no debería sentirme así". Acepta la emoción para dejarla ir...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Las emociones son como túneles. Tienes que atravesarlos para ver la luz. Si te detienes en medio (reprimiendo), te quedas en la oscuridad. Siente la tristeza, llora si es necesario, y luego sigue.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ARTE</div>
+                <div class="card-title">Roba como un artista</div>
+                <div class="card-preview">Nada es original. Austin Kleon nos enseña que la creatividad es solo conectar cosas viejas de forma nueva...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>No esperes a ser original. Copia a tus héroes. En el proceso de fallar al copiarlos, encontrarás tu propia voz. Mezcla influencias dispares (ej: Lofi + Metal) y crearás algo único.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">HERRAMIENTAS</div>
+                <div class="card-title">Obsidian vs Notion</div>
+                <div class="card-preview">La batalla de las apps de notas. ¿Prefieres estructura (Notion) o conexiones neuronales (Obsidian)?...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Notion es como construir con Legos: bloques predefinidos, bonitos y ordenados. Obsidian es como programar tu cerebro: enlaces bidireccionales, texto plano y caos creativo. Elige según tu tipo de mente.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">DISCIPLINA</div>
+                <div class="card-title">Hábitos Atómicos: Mejorar 1% cada día</div>
+                <div class="card-preview">James Clear y la matemática del éxito. Si mejoras 1% diario, en un año serás 37 veces mejor...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Los cambios grandes vienen de pasos pequeños. No intentes escribir un libro hoy. Intenta escribir una frase mejor que ayer. El interés compuesto aplica a tus habilidades.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SONIDO</div>
+                <div class="card-title">ASMR: Respuesta Sensorial Meridiana Autónoma</div>
+                <div class="card-preview">Ese hormigueo en la nuca cuando escuchas susurros. ¿Por qué algunos lo aman y otros lo odian?...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Es una respuesta evolutiva de "acicalamiento" (grooming) en primates. Significa que estás seguro y cuidado. Incorporamos texturas crujientes en nuestra música para activar esto sutilmente.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">AMBIENTE</div>
+                <div class="card-title">El efecto Catedral</div>
+                <div class="card-preview">Los techos altos fomentan el pensamiento abstracto. Los techos bajos, el detalle. Dónde estudias importa...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Si necesitas creatividad, ve a un parque o biblioteca grande. Si necesitas concentración en Excel o matemáticas, un rincón pequeño y cerrado (tipo "cueva") es mejor.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">FUTURO</div>
+                <div class="card-title">El futuro de Desde Relax Station</div>
+                <div class="card-preview">Lo que viene para 2026: App móvil, colaboraciones y vinilos físicos. Gracias por estar aquí...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Estamos trabajando en llevar la experiencia offline. Queremos lanzar una línea de vinilos y casetes para que puedas desconectar de verdad, sin pantallas. Mantente sintonizado.</p>
+                </div>
+            </div>
+            
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">MÚSICA</div>
+                <div class="card-title">Lofi Latino: La nueva ola</div>
+                <div class="card-preview">Desde Bad Bunny hasta Bossa Nova. Cómo los ritmos latinos están infiltrando el Lofi global...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>La guitarra española y la percusión suave (shakers) están reemplazando al swing tradicional de Hip Hop. Es un sonido más cálido, más "playa" y menos "lluvia".</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SALUD</div>
+                <div class="card-title">Ayuno de Dopamina 2.0</div>
+                <div class="card-preview">No se trata de sufrir, se trata de re-sensibilizar tus receptores de placer...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Si la comida normal no te sabe a nada y la música no te emociona, has quemado tus receptores. Aburrete intencionalmente un día entero para que la vida vuelva a tener color.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PSICOLOGÍA</div>
+                <div class="card-title">Indefensión Aprendida</div>
+                <div class="card-preview">Cuando crees que no puedes cambiar tu situación, dejas de intentarlo. Cómo romper el ciclo...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Martin Seligman descubrió esto. La cura es el "Optimismo Aprendido". Oblígate a ver pequeños éxitos. "Hoy tendí mi cama". Eso es una victoria. Construye sobre eso.</p>
+                </div>
+            </div>
+
+             <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">LIBROS</div>
+                <div class="card-title">Deep Work vs Shallow Work</div>
+                <div class="card-preview">Responder emails es trabajo superficial. Escribir código es trabajo profundo. No los confundas...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El trabajo superficial te mantiene empleado, pero el trabajo profundo te consigue el ascenso. Protege tus horas de profundidad con tu vida.</p>
+                </div>
+            </div>
+
+             <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTUDIO</div>
+                <div class="card-title">El efecto Proteo</div>
+                <div class="card-preview">Cómo tu avatar digital afecta tu comportamiento en la vida real...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Si usas un avatar estudioso y serio en tus perfiles, tiendes a comportarte de forma más disciplinada. Diseña tu identidad digital para reflejar quien quieres ser.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">NATURALEZA</div>
+                <div class="card-title">Fractales en la naturaleza</div>
+                <div class="card-preview">Por qué mirar las hojas de un helecho o las nubes reduce el estrés en un 60%...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Nuestros ojos evolucionaron para procesar patrones fractales (patrones que se repiten a diferentes escalas). Las líneas rectas de la arquitectura moderna son difíciles de procesar para el cerebro primitivo.</p>
+                </div>
+            </div>
+            
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TECNOLOGÍA</div>
+                <div class="card-title">Ruido Rosa vs Ruido Marrón</div>
+                <div class="card-preview">La guía definitiva de colores de ruido. El rosa es para memoria, el marrón para concentración...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>El ruido rosa tiene igual energía por octava (suena equilibrado). El ruido marrón baja 6dB por octava (suena grave y profundo). Prueba ambos en nuestra radio y decide.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">AUTOESTIMA</div>
+                <div class="card-title">La regla del 10/10/10</div>
+                <div class="card-preview">¿Esto importará en 10 minutos? ¿En 10 meses? ¿En 10 años? Perspectiva inmediata...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>La mayoría de nuestros dramas actuales no importarán en 10 meses. Úsalo para calmarte cuando cometas un error pequeño.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTUDIO</div>
+                <div class="card-title">Curva del Olvido de Ebbinghaus</div>
+                <div class="card-preview">Olvidas el 50% de lo que aprendes en 1 hora. Cómo evitarlo...</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Repasa a los 20 minutos, a las 24 horas y a los 7 días. Solo así mueves la información de la memoria a corto plazo a la de largo plazo.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">LOFI</div>
+                <div class="card-title">Sampleando diálogos de películas antiguas</div>
+                <div class="card-preview">Esa voz en blanco y negro al inicio de la canción. ¿Por qué nos emociona tanto?</div>
+                <div class="read-btn">LEER ARTÍCULO</div>
+                <div class="full-text-data">
+                    <p>Añade narrativa a la música instrumental. Nos da un contexto humano sin distraer con una canción completa. Es storytelling minimalista.</p>
+                </div>
+            </div>
+            
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">NEUROCIENCIA</div>
+                <div class="card-title">Ayuno de Dopamina: La guía completa para reiniciar tu cerebro</div>
+                <div class="card-preview">¿Sientes que nada te emociona? ¿No puedes ver una película sin mirar el celular? Tu sistema de recompensa está roto...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Vivimos en una economía de la atención diseñada para secuestrar tu dopamina. Cada notificación, cada like y cada scroll infinito libera una pequeña dosis de este neurotransmisor. El problema es que, con el tiempo, tus receptores se "queman" (downregulation), y necesitas estímulos cada vez más fuertes para sentir algo. Esto resulta en apatía, falta de motivación y la incapacidad de concentrarse en tareas "aburridas" como estudiar.</p>
+                    <h2>El Protocolo de 24 Horas</h2>
+                    <p>El Dr. Cameron Sepah popularizó esta técnica. No se trata de sufrir, sino de reducir la estimulación artificial para que tu cerebro recupere su sensibilidad basal. Durante un día entero, debes evitar:</p>
+                    <ul>
+                        <li><strong>Electrónicos:</strong> Cero celular, computadora, videojuegos o TV.</li>
+                        <li><strong>Música estimulante:</strong> Solo ruido blanco o silencio (ni siquiera Lofi con beat fuerte).</li>
+                        <li><strong>Comida chatarra:</strong> Solo alimentos simples e ingredientes enteros.</li>
+                        <li><strong>Interacción social excesiva:</strong> Es un día de introspección.</li>
+                    </ul>
+                    <blockquote>"El aburrimiento no es el enemigo; es la señal de que tu mente se está limpiando."</blockquote>
+                    <p>Al final del día, te darás cuenta de que una simple manzana sabe deliciosa y que leer un libro de papel es fascinante. Has reseteado tu umbral de placer.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TÉCNICA DE ESTUDIO</div>
+                <div class="card-title">Active Recall vs. Relectura Pasiva: Por qué estás estudiando mal</div>
+                <div class="card-preview">La mayoría de los estudiantes leen, subrayan y releen. La ciencia dice que esa es la forma menos eficiente de aprender...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Existe una ilusión de competencia cuando relees tus apuntes. Como reconoces el texto, tu cerebro te dice "ya me sé esto". Pero reconocer no es saber. Saber es ser capaz de recuperar la información desde cero sin estímulos externos.</p>
+                    <h2>Cómo aplicar el Active Recall (Recuerdo Activo)</h2>
+                    <p>La clave es el esfuerzo. Si no te duele un poco la cabeza al intentar recordar, no estás aprendiendo. Sigue estos pasos:</p>
+                    <ol>
+                        <li><strong>Cierra el libro:</strong> Lee un párrafo, cierra el libro y explícalo en voz alta con tus propias palabras.</li>
+                        <li><strong>Haz preguntas, no resúmenes:</strong> En lugar de escribir "La mitocondria es la central de energía", escribe en tus notas "¿Qué función cumple la mitocondria?".</li>
+                        <li><strong>Usa Flashcards:</strong> Sistemas como Anki automatizan este proceso mostrándote las preguntas justo antes de que las olvides (Spaced Repetition).</li>
+                    </ol>
+                    <p>Estudios demuestran que los estudiantes que usan Active Recall retienen un 50% más de información en exámenes finales que aquellos que solo releen.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">HISTORIA MUSICAL</div>
+                <div class="card-title">La evolución del Lofi: De J Dilla a Lofi Girl</div>
+                <div class="card-preview">Un viaje profundo por las raíces del género. Cómo el Jazz de los 50 y el Boom Bap de los 90 crearon el fenómeno de estudio...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El término "Lo-Fi" (Low Fidelity) comenzó como un insulto técnico para grabaciones caseras de mala calidad. Sin embargo, en la década de 2010, se transformó en una estética intencional. Pero sus raíces son mucho más profundas.</p>
+                    <h2>Los Padres Fundadores</h2>
+                    <p>Todo comienza con dos figuras clave:</p>
+                    <ul>
+                        <li><strong>Nujabes (Japón):</strong> Jun Seba mezcló jazz atmosférico con hip hop instrumental. Su trabajo en la banda sonora de "Samurai Champloo" definió la vibra melancólica del género.</li>
+                        <li><strong>J Dilla (EE.UU.):</strong> Pionero en el uso del MPC3000. Dilla humanizó la batería electrónica desactivando la corrección de tiempo (quantization), creando ese ritmo "borracho" y relajado que hoy imitan todos.</li>
+                    </ul>
+                    <p>Hoy, canales como Lofi Girl (antes ChilledCow) han convertido este sonido underground en la banda sonora oficial de la productividad global, acumulando miles de millones de horas de reproducción.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SALUD DEL SUEÑO</div>
+                <div class="card-title">La arquitectura del sueño perfecto: Ciclos REM y Profundos</div>
+                <div class="card-preview">Dormir 8 horas no sirve si la calidad es mala. Aprende a optimizar tus fases de sueño para despertar renovado...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El sueño no es un estado uniforme. Es una montaña rusa de ciclos de 90 minutos que se repiten 4 a 6 veces por noche. Despertar en medio de un ciclo de sueño profundo te dejará aturdido (inercia del sueño), incluso si dormiste 10 horas.</p>
+                    <h2>Las Fases Críticas</h2>
+                    <ul>
+                        <li><strong>Sueño Profundo (NREM 3):</strong> Aquí ocurre la reparación física. Se regeneran tejidos, se fortalece el sistema inmune y se limpia el cerebro de toxinas (sistema glinfático). Es crucial para deportistas.</li>
+                        <li><strong>Sueño REM (Movimiento Ocular Rápido):</strong> Aquí ocurre la reparación mental. Se procesan emociones y se consolidan memorias. Es crucial para estudiantes.</li>
+                    </ul>
+                    <p>Para maximizar ambas fases: mantén tu habitación fría (18°C), oscuridad total (blackout) y escucha ruido rosa (como lluvia) para bloquear sonidos externos que puedan sacarte de las fases profundas.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PRODUCTIVIDAD</div>
+                <div class="card-title">La Matriz de Eisenhower: Priorizar cuando todo es urgente</div>
+                <div class="card-preview">¿Tienes 50 tareas pendientes y no sabes por dónde empezar? Esta herramienta usada por presidentes te salvará...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El presidente Dwight D. Eisenhower era famoso por su productividad increíble. Su secreto era distinguir entre lo Urgente y lo Importante. La mayoría de nosotros pasamos el día apagando fuegos (urgente) y nunca construimos nada (importante).</p>
+                    <h2>Los 4 Cuadrantes</h2>
+                    <ol>
+                        <li><strong>Hacer YA (Urgente + Importante):</strong> Crisis, fechas límite de mañana, problemas médicos. Hazlo a primera hora.</li>
+                        <li><strong>Planificar (No Urgente + Importante):</strong> Estudiar para el final del mes, hacer ejercicio, proyectos a largo plazo. Aquí es donde ocurre el crecimiento real. Agenda bloques de tiempo para esto.</li>
+                        <li><strong>Delegar (Urgente + No Importante):</strong> Responder la mayoría de emails, llamadas irrelevantes, tareas domésticas si puedes pagarlas.</li>
+                        <li><strong>Eliminar (No Urgente + No Importante):</strong> Redes sociales, TV, videojuegos excesivos. Bórralo de tu vida laboral.</li>
+                    </ol>
+                    <p>El objetivo es pasar la mayor parte de tu vida en el Cuadrante 2 (Planificar).</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PSICOLOGÍA</div>
+                <div class="card-title">El Efecto Zeigarnik: Por qué tu cerebro no te deja descansar</div>
+                <div class="card-preview">¿Te persiguen pensamientos sobre tareas incompletas cuando intentas dormir? Hay una solución científica...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>La psicóloga Bluma Zeigarnik notó algo curioso en los camareros de un restaurante: recordaban perfectamente los pedidos complejos que aún no habían servido, pero olvidaban los pedidos inmediatamente después de entregarlos. Descubrió que el cerebro mantiene activos los "bucles abiertos" de tareas incompletas, generando tensión cognitiva.</p>
+                    <h2>Cómo cerrar el bucle</h2>
+                    <p>Esta tensión es lo que te causa ansiedad un domingo por la noche pensando en el lunes. La solución no es terminar el trabajo (a veces no se puede), sino <strong>planificarlo</strong>.</p>
+                    <p>Estudios recientes demuestran que simplemente escribir un plan detallado de cuándo y cómo harás la tarea ("Terminaré el informe mañana a las 10 AM") le indica a tu cerebro que la tarea está "atendida", permitiéndote relajarte y dormir sin rumiación mental.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">AUDIOFILIA & CIENCIA</div>
+                <div class="card-title">Ruido Marrón (Brown Noise): El mejor amigo del TDAH</div>
+                <div class="card-preview">Olvida el ruido blanco. El espectro de frecuencias del ruido marrón es mucho más profundo y calmante...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El ruido blanco (como una TV sin señal) tiene la misma intensidad en todas las frecuencias, lo que puede sonar agudo y sibilante ("shhh"). El ruido marrón, en cambio, reduce su intensidad en las frecuencias altas, sonando mucho más grave y profundo ("rrumm").</p>
+                    <h2>Por qué funciona para la concentración</h2>
+                    <p>Para personas con TDAH o alta sensibilidad sensorial, el silencio total puede ser ensordecedor porque el cerebro busca estímulos internos (pensamientos intrusivos). El ruido marrón actúa como una "manta pesada" sonora. Su frecuencia baja se asemeja al sonido del útero materno o una cascada lejana, calmando el sistema nervioso parasimpático casi instantáneamente.</p>
+                    <p>En Desde Relax Station, muchas de nuestras pistas de lluvia están ecualizadas para inclinarse hacia el espectro marrón, maximizando la concentración sin fatiga auditiva.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTOICISMO MODERNO</div>
+                <div class="card-title">Amor Fati: Amar el destino (incluso lo malo)</div>
+                <div class="card-preview">Nietzsche y los estoicos compartían una idea radical: No solo soportes lo que te pasa, ámalo...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>"Amor Fati" se traduce como "Amor al Destino". Es la mentalidad de aceptar todo lo que sucede en la vida, incluido el sufrimiento y la pérdida, no como algo que tolerar, sino como algo necesario y bueno para tu evolución.</p>
+                    <h2>Aplicación en el estudio y trabajo</h2>
+                    <p>¿Reprobaste un examen importante? No te quejes. No desees que fuera diferente. Acéptalo como una señal de que tu método de estudio era deficiente y ahora tienes la oportunidad de mejorarlo. ¿Se rompió tu computadora y perdiste el archivo? Bien, ahora puedes reescribirlo mejor, con las ideas más claras.</p>
+                    <p>Esta mentalidad te hace invencible. Si amas todo lo que te pasa, nada puede hacerte daño. Convierte cada obstáculo en el camino.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ERGONOMÍA VISUAL</div>
+                <div class="card-title">La regla 20-20-20: Salvando tus ojos de la miopía</div>
+                <div class="card-preview">Pasamos un promedio de 10 horas al día frente a pantallas. Tus ojos están sufriendo un espasmo constante...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El ojo humano evolucionó para cazar y mirar horizontes lejanos, no para enfocar píxeles brillantes a 30 centímetros de distancia. Cuando miras una pantalla, el músculo ciliar de tu ojo se contrae para mantener el enfoque. Mantener esa contracción por horas causa fatiga visual digital, dolores de cabeza y sequedad ocular (porque parpadeamos menos).</p>
+                    <h2>El antídoto simple</h2>
+                    <p>Optometristas de todo el mundo recomiendan la regla 20-20-20. Es fácil de recordar y gratis:</p>
+                    <ul>
+                        <li>Cada <strong>20 minutos</strong> de trabajo...</li>
+                        <li>Haz una pausa y mira un objeto que esté a <strong>20 pies (6 metros)</strong> de distancia...</li>
+                        <li>Mantenlo enfocado durante al menos <strong>20 segundos</strong>.</li>
+                    </ul>
+                    <p>Esto permite que el músculo ciliar se relaje completamente. Aprovecha los cambios de canción en nuestra radio para mirar por la ventana y salvar tu vista.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">MINIMALISMO</div>
+                <div class="card-title">El arte de tener un escritorio vacío</div>
+                <div class="card-preview">Un espacio desordenado equivale a una mente desordenada. La psicología detrás del minimalismo visual...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Tu cerebro está constantemente escaneando el entorno. Cada objeto en tu escritorio (esa taza sucia, esos cables enredados, esos papeles viejos) compite por una fracción de tu atención visual, incluso si no te das cuenta. Esto se llama "carga cognitiva visual".</p>
+                    <h2>Resetear el espacio</h2>
+                    <p>Prueba la técnica del "Reset Nocturno". Cada noche, antes de dormir, deja tu escritorio completamente vacío, como si fueras a mudarte. Solo deja la computadora. A la mañana siguiente, sentarte a trabajar será una experiencia de calma y claridad, no de estrés. Un entorno minimalista reduce los niveles de cortisol y mejora la capacidad de mantener el "Deep Work".</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PRODUCTIVIDAD</div>
+                <div class="card-title">La Ley de Parkinson: El enemigo de las fechas límite</div>
+                <div class="card-preview">"El trabajo se expande hasta llenar el tiempo disponible para que se termine". Cómo usar esto a tu favor...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Cyril Northcote Parkinson observó algo fascinante en la burocracia británica: si le das a una persona una semana para hacer una tarea que toma 2 horas, la tarea se volverá tan compleja y estresante que realmente le tomará una semana entera.</p>
+                    <h2>Crea crisis artificiales</h2>
+                    <p>No esperes a la fecha límite real del profesor o jefe. Si el trabajo es para el viernes, ponte tu propia fecha límite para el martes. Al reducir el tiempo disponible, obligas a tu cerebro a enfocarse en lo esencial y descartar el perfeccionismo innecesario. Trabajarás más rápido, con mayor intensidad, y tendrás 3 días libres de sobra para pulir detalles sin estrés.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">CREATIVIDAD</div>
+                <div class="card-title">Páginas Matutinas: Drenando el cerebro</div>
+                <div class="card-preview">Una herramienta de desbloqueo creativo usada por artistas y empresarios. 3 páginas, a mano, cada mañana...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Julia Cameron, en su libro "El Camino del Artista", propone las Páginas Matutinas como una herramienta no negociable. Consiste en escribir tres páginas de flujo de conciencia estricto apenas te despiertas.</p>
+                    <p>No es escritura creativa. No es un diario para que alguien lo lea. Es un "drenaje cerebral". Escribes sobre tus miedos, tu sueño, tu enojo con tu pareja, lo que tienes que comprar en el súper. Lo que sea.</p>
+                    <h2>¿Por qué funciona?</h2>
+                    <p>Al sacar toda esa "basura mental" y ponerla en papel, limpias tu mente para el resto del día. Dejas de rumiar esos pensamientos porque ya están "atrapados" en la hoja. Es como limpiar el parabrisas de tu mente antes de empezar a conducir el día.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SALUD MENTAL</div>
+                <div class="card-title">Síndrome del Impostor: La señal de que estás creciendo</div>
+                <div class="card-preview">El 70% de las personas sienten que son un fraude en algún momento. Por qué esto es algo bueno...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>"No soy tan bueno como creen", "Tuve suerte", "Pronto se darán cuenta de que no sé nada". Si piensas esto, tienes Síndrome del Impostor. Afecta desproporcionadamente a personas de alto rendimiento.</p>
+                    <h2>Reencuadrando el miedo</h2>
+                    <p>El Síndrome del Impostor solo aparece cuando estás fuera de tu zona de confort. Si te sintieras 100% confiado y seguro, significaría que estás haciendo algo demasiado fácil para ti, algo que ya dominas. Sentirte un impostor es la confirmación biológica de que estás aprendiendo, creciendo y desafiándote. No intentes eliminar el sentimiento; úsalo como brújula. Si tienes miedo, vas por buen camino.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTILO DE VIDA</div>
+                <div class="card-title">Shinrin-yoku: La medicina del bosque</div>
+                <div class="card-preview">En Japón, los médicos recetan "baños de bosque" en lugar de pastillas. La ciencia de los fitoncidas...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Shinrin-yoku no significa hacer senderismo o deporte. Significa sumergirse en la atmósfera del bosque con los 5 sentidos. Estudios japoneses han demostrado que los árboles emiten aceites esenciales llamados <strong>fitoncidas</strong> para protegerse de insectos y hongos.</p>
+                    <p>Cuando los humanos inhalamos estos fitoncidas, nuestro cuerpo responde aumentando la actividad de las células NK (Natural Killer), que combaten tumores y virus. Además, los niveles de cortisol bajan drásticamente y el sistema nervioso parasimpático se activa. En Desde Relax Station, intentamos replicar esta experiencia auditiva con grabaciones de campo de alta fidelidad de bosques profundos.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TECNOLOGÍA</div>
+                <div class="card-title">La guerra de los Teclados Mecánicos: ¿Por qué suenan así?</div>
+                <div class="card-preview">El sonido "Thock" vs "Clack". Por qué el Lofi y los teclados custom son inseparables...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Para muchos, el sonido de un teclado mecánico bien construido es puro ASMR. Pero lograr ese sonido profundo y satisfactorio (conocido como "Thock") es una ciencia.</p>
+                    <h2>Los ingredientes del sonido</h2>
+                    <ul>
+                        <li><strong>Switches (Interruptores):</strong> Lineales (suaves) vs Táctiles (con golpe). Los switches lubricados eliminan el roce plástico y dejan un sonido puro.</li>
+                        <li><strong>Keycaps (Teclas):</strong> El perfil y el material importan. Plástico PBT grueso produce sonidos más graves que el ABS fino.</li>
+                        <li><strong>Modificaciones:</strong> La gente pone espuma, cinta de pintor (Tape Mod) y lubricante dentro de sus teclados para absorber frecuencias agudas y dejar solo los graves.</li>
+                    </ul>
+                    <p>Escribir en uno de estos teclados mientras escuchas Lofi crea una sinestesia rítmica que puede inducir el estado de Flow casi instantáneamente.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">HÁBITOS</div>
+                <div class="card-title">Habit Stacking: Cómo automatizar tu rutina</div>
+                <div class="card-preview">Olvídate de la motivación. Usa la técnica de "apilar hábitos" para construir disciplina sin esfuerzo...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>James Clear, autor de "Hábitos Atómicos", explica que la forma más fácil de crear un nuevo hábito es anclarlo a uno que ya tienes. Tu cerebro ya tiene conexiones neuronales fuertes para tus rutinas actuales.</p>
+                    <h2>La fórmula</h2>
+                    <p><em>"Después de [HÁBITO ACTUAL], haré [HÁBITO NUEVO]."</em></p>
+                    <ul>
+                        <li>Después de servirme café (actual), meditaré 1 minuto (nuevo).</li>
+                        <li>Después de quitarme los zapatos al llegar a casa (actual), me pondré la ropa de gimnasio (nuevo).</li>
+                        <li>Después de abrir la laptop (actual), pondré play a Desde Relax Station (nuevo).</li>
+                    </ul>
+                    <p>Al encadenar acciones, eliminas la necesidad de tomar decisiones. La rutina fluye sola.</p>
+                </div>
+            </div>
+
+             <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ORGANIZACIÓN</div>
+                <div class="card-title">PARA Method: Organizando tu vida digital</div>
+                <div class="card-preview">Tiago Forte propone organizar todo en solo 4 carpetas. Proyectos, Áreas, Recursos y Archivos...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Dejemos de organizar por "tipo de archivo" (Documentos, Imágenes) y empecemos a organizar por "accionabilidad". El método PARA divide tu vida en:</p>
+                    <ol>
+                        <li><strong>Proyectos:</strong> Cosas con una fecha límite y un objetivo (ej: "Escribir Tesis").</li>
+                        <li><strong>Áreas:</strong> Responsabilidades continuas sin fecha límite (ej: "Salud", "Finanzas").</li>
+                        <li><strong>Recursos:</strong> Cosas que te interesan y quieres guardar (ej: "Artículos de Lofi", "Recetas").</li>
+                        <li><strong>Archivos:</strong> Cosas inactivas que ya completaste pero quieres guardar.</li>
+                    </ol>
+                    <p>Este sistema mantiene tu espacio digital enfocado en la acción. Lo que necesitas para trabajar hoy está siempre en la carpeta 1.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">NUTRICIÓN</div>
+                <div class="card-title">La ventana de alimentación y la claridad mental</div>
+                <div class="card-preview">Por qué ayunar por la mañana puede disparar tu concentración (aunque tengas hambre)...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>La digestión es uno de los procesos que más energía consume en el cuerpo. Cuando comes un desayuno pesado, gran parte de tu flujo sanguíneo se desvía al sistema digestivo, causando la famosa "modorra".</p>
+                    <p>El ayuno intermitente (no comer durante 16 horas, por ejemplo, saltándose el desayuno) mantiene los niveles de insulina bajos y aumenta la producción de orexina-A, un neurotransmisor relacionado con la vigilia. Evolutivamente, esto tiene sentido: si tienes hambre, tu cerebro se agudiza para cazar. Usa esa agudeza para "cazar" tus tareas más difíciles en la mañana.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PSICOLOGÍA DEL COLOR</div>
+                <div class="card-title">Por qué el verde y el azul ayudan a estudiar</div>
+                <div class="card-preview">La teoría del color aplicada a tu espacio de trabajo. Evita el rojo si quieres calma...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Los colores de onda corta (azules, verdes, violetas) son conocidos como colores "recesivos". Visualmente parecen alejarse, creando una sensación de espacio y apertura. Psicológicamente, se asocian con el agua, el cielo y la vegetación, desencadenando respuestas de calma.</p>
+                    <p>Por el contrario, los colores de onda larga (rojo, naranja, amarillo) son estimulantes y aumentan el ritmo cardíaco. Son buenos para el ejercicio físico, pero pésimos para el estudio profundo o la ansiedad. Configura las luces LED de tu habitación en tonos Cian o Lavanda para maximizar el efecto Lofi.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">COMUNICACIÓN</div>
+                <div class="card-title">La regla del 7-38-55</div>
+                <div class="card-preview">Solo el 7% de lo que comunicas son palabras. Aprende a leer el lenguaje corporal...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El profesor Albert Mehrabian descubrió que en la comunicación de emociones, las palabras importan muy poco. La desglose es:</p>
+                    <ul>
+                        <li><strong>7% Palabras:</strong> Lo que dices literalmente.</li>
+                        <li><strong>38% Tono de voz:</strong> Cómo lo dices (volumen, velocidad, entonación).</li>
+                        <li><strong>55% Lenguaje Corporal:</strong> Postura, gestos, contacto visual.</li>
+                    </ul>
+                    <p>Esto es vital para presentaciones y exámenes orales. Puedes tener el contenido perfecto (el 7%), pero si tu tono es inseguro y tu postura es cerrada (el 93% restante), no convencerás a nadie. Practica tu entrega tanto como tu contenido.</p>
+                </div>
+            </div>
+
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">FILOSOFÍA JAPONESA</div>
+                <div class="card-title">Wabi-Sabi: Por qué amamos el sonido "sucio" del Lofi</div>
+                <div class="card-preview">La perfección es aburrida. Descubre la filosofía antigua que explica por qué el ruido de vinilo nos calma...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>En occidente, estamos obsesionados con la perfección: fotos retocadas, audio digital cristalino, vidas perfectas en Instagram. Japón tiene un antídoto llamado <strong>Wabi-Sabi</strong>: la aceptación de la transitoriedad y la imperfección.</p>
+                    <h2>La estética de la grieta</h2>
+                    <p>El Lofi Hip Hop es la encarnación musical del Wabi-Sabi. Los productores dejan intencionalmente errores: un piano desafinado, el siseo de fondo de una cinta vieja, un golpe de batería fuera de tiempo. Estos "defectos" nos recuerdan a la realidad orgánica. Nos dicen: "Está bien no ser perfecto. Está bien estar un poco roto".</p>
+                    <p>En un mundo digital frío y estéril, el ruido analógico es el calor humano que nuestro cerebro anhela.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TÉCNICA DE ESTUDIO</div>
+                <div class="card-title">Body Doubling: El truco para el TDAH que nadie te contó</div>
+                <div class="card-preview">¿Por qué estudiar en una biblioteca llena de extraños es más fácil que estudiar solo en tu cuarto?...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El "Body Doubling" (Doble de cuerpo) es una estrategia donde realizas una tarea en presencia de otra persona. No necesitan ayudarte, ni siquiera hablar contigo. Solo necesitan <strong>estar ahí</strong>.</p>
+                    <h2>El espejo neuronal</h2>
+                    <p>Para cerebros neurodivergentes (y neurotípicos también), la presencia de otra persona trabajando activa las neuronas espejo. Crea una presión social silenciosa y positiva que ancla tu atención. </p>
+                    <p>Por eso los videos de "Study With Me" en YouTube o escuchar nuestra radio sabiendo que hay otros 500 oyentes en vivo funciona tan bien. No estás solo en el esfuerzo.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">BIOQUÍMICA</div>
+                <div class="card-title">El Eje Intestino-Cerebro: Lo que comes afecta tus notas</div>
+                <div class="card-preview">El 95% de tu serotonina se produce en tu estómago, no en tu cabeza. Cuida tu "segundo cerebro"...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Si comes comida ultraprocesada, azúcares refinados y grasas malas antes de estudiar, estás saboteando tu mente. La inflamación intestinal se traduce directamente en "niebla mental" (Brain Fog) debido al nervio vago que conecta ambos órganos.</p>
+                    <h2>El menú del estudiante de alto rendimiento</h2>
+                    <ul>
+                        <li><strong>Omega-3:</strong> Nueces, semillas de lino o pescado. Es grasa estructural para tus neuronas.</li>
+                        <li><strong>Fermentados:</strong> Yogur o Kimchi para la microbiota.</li>
+                        <li><strong>Agua:</strong> La deshidratación leve encoge literalmente el tejido cerebral.</li>
+                    </ul>
+                    <p>Antes de culpar a tu falta de disciplina, mira tu plato.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PSICOLOGÍA</div>
+                <div class="card-title">La Paradoja de la Elección: Por qué no puedes elegir qué estudiar</div>
+                <div class="card-preview">Barry Schwartz explica por qué tener demasiadas opciones nos paraliza y nos hace infelices...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>¿Alguna vez has pasado 40 minutos eligiendo una película en Netflix para terminar no viendo nada? Eso es parálisis por análisis. Lo mismo pasa con el estudio: "¿Empiezo por Matemáticas? ¿O leo Historia? ¿O hago el resumen de Inglés?".</p>
+                    <h2>La solución: Restricción Voluntaria</h2>
+                    <p>Elimina la elección. Decide la noche anterior: "Mañana a las 9 AM haré Matemáticas". Punto. No negocies contigo mismo en el momento. Al reducir las opciones a una sola, liberas una enorme cantidad de energía mental que puedes usar para trabajar en lugar de decidir.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PRODUCTIVIDAD</div>
+                <div class="card-title">Kaizen: La mejora continua del 1%</div>
+                <div class="card-preview">Cómo Toyota se convirtió en el mejor fabricante del mundo usando una filosofía que puedes aplicar a tus notas...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Kaizen significa "cambio para mejor". No se trata de hacer una revolución drástica de la noche a la mañana (eso suele fallar). Se trata de mejorar un proceso minúsculo cada día.</p>
+                    <p>Si hoy estudias 10 minutos, mañana estudia 11. Si hoy leíste una página, mañana lee página y media. El interés compuesto de estos pequeños hábitos es explosivo. En un año, no te reconocerás.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SONIDO & CIENCIA</div>
+                <div class="card-title">Ruido Verde: La frecuencia de la naturaleza</div>
+                <div class="card-preview">Ya conoces el ruido blanco y marrón. Ahora conoce el "Green Noise", el espectro medio olvidado...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El Ruido Verde se encuentra en el medio del espectro de frecuencias (alrededor de 500Hz). Es el sonido del viento en los árboles, de un arroyo corriendo o del océano distante.</p>
+                    <p>A diferencia del ruido marrón (que es profundo) o el blanco (que es estático), el ruido verde está diseñado para la <strong>creatividad</strong>. Es lo suficientemente relajante para calmar, pero tiene suficiente variación para mantener el cerebro ligeramente estimulado, ideal para escritores y artistas.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ORGANIZACIÓN</div>
+                <div class="card-title">Gamificación: Convierte tu vida en un RPG</div>
+                <div class="card-preview">Si puedes subir de nivel en un videojuego durante horas, puedes hacerlo en la vida real. Hackea tu dopamina...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Los videojuegos son adictivos porque tienen un feedback loop claro: Matas monstruo -> Ganas XP -> Subes Nivel -> Recompensa.</p>
+                    <h2>Cómo aplicarlo al estudio</h2>
+                    <ul>
+                        <li><strong>XP:</strong> Asigna puntos a tus tareas (Leer 1 cap = 100 XP).</li>
+                        <li><strong>Niveles:</strong> Cada 1000 XP, te das un premio real (un chocolate, un episodio de serie).</li>
+                        <li><strong>Boss Battles:</strong> Los exámenes son los jefes finales. Prepárate con "pociones" (café) y "armadura" (buenos apuntes).</li>
+                    </ul>
+                    <p>Apps como Habitica hacen esto automáticamente, pero puedes hacerlo en papel.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SALUD MENTAL</div>
+                <div class="card-title">La importancia del aburrimiento</div>
+                <div class="card-preview">En un mundo de pantallas, nunca nos aburrimos. Y eso está destruyendo nuestra creatividad...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Cuando te aburres, se activa la "Red Neuronal por Defecto" (Default Mode Network). Es aquí donde el cerebro conecta ideas dispares, resuelve problemas complejos en segundo plano y genera creatividad.</p>
+                    <p>Si llenas cada segundo libre (en el bus, en el baño, en la fila) mirando el celular, nunca dejas que esta red se active. Permítete mirar una pared blanca durante 10 minutos. Te sorprenderán las ideas que surgen.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESCRITURA</div>
+                <div class="card-title">Manuscrito vs. Digital: La ciencia de la retención</div>
+                <div class="card-preview">Tomar apuntes en laptop es más rápido, pero tomar apuntes a mano es más inteligente...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Cuando escribes en computadora, tiendes a transcribir palabra por palabra lo que dice el profesor sin procesarlo. Es un proceso mecánico.</p>
+                    <p>Cuando escribes a mano, eres más lento. Esto te obliga a <strong>resumir, sintetizar y reformular</strong> la información en tiempo real para que te dé tiempo de anotarla. Ese proceso de síntesis es donde ocurre el aprendizaje real. Si quieres recordar, usa tinta y papel.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTÉTICA</div>
+                <div class="card-title">Cottagecore: La fantasía de la vida simple</div>
+                <div class="card-preview">Por qué la Generación Z sueña con vivir en una cabaña en el bosque horneando pan...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El Cottagecore no es solo una moda de TikTok; es una respuesta al estrés del capitalismo tardío y la hiper-conexión. Es el anhelo de volver a lo tangible, a lo lento, a la naturaleza.</p>
+                    <p>Nuestra playlist "Bosque en Modo Avión" está diseñada específicamente para evocar esta sensación. Aunque estés en un departamento en el centro de la ciudad estudiando para un examen de cálculo, puedes cerrar los ojos y estar en una granja tranquila.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">APRENDIZAJE</div>
+                <div class="card-title">La regla de las 10.000 horas (y por qué está mal)</div>
+                <div class="card-preview">Malcolm Gladwell popularizó la idea de que necesitas 10k horas para ser experto. La realidad es más matizada...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>No basta con practicar 10.000 horas. Si practicas mal, solo consolidarás malos hábitos. La clave es la <strong>Práctica Deliberada</strong>.</p>
+                    <p>Esto significa practicar con intención, feedback inmediato y corrigiendo errores constantemente. 2.000 horas de práctica deliberada superan a 20.000 horas de práctica automática. No estudies por estudiar; estudia para encontrar qué es lo que no sabes.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">MEDITACIÓN</div>
+                <div class="card-title">Metta: La meditación de bondad amorosa</div>
+                <div class="card-preview">Si eres muy duro contigo mismo cuando fallas, necesitas practicar Metta...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Los estudiantes suelen tener un diálogo interno brutal: "Soy estúpido", "No sirvo para esto". La meditación Metta entrena la autocompasión.</p>
+                    <p>Consiste en repetir frases como "Que yo esté bien, que yo sea feliz, que yo esté libre de sufrimiento". Estudios demuestran que esto reduce la autocrítica destructiva y aumenta la resiliencia ante el fracaso académico.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PRODUCTIVIDAD</div>
+                <div class="card-title">Batching (Agrupación de Tareas)</div>
+                <div class="card-preview">Cómo Elon Musk maneja 5 empresas. Agrupa tareas similares para evitar el "residuo de atención"...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Cada vez que cambias de tarea (de contestar emails a escribir un ensayo), tu cerebro tarda unos 20 minutos en volver a enfocarse al 100%. Esto se llama "Residuo de Atención".</p>
+                    <p>El Batching consiste en hacer todo lo similar junto. Responde TODOS tus emails de 9 a 10. Escribe TODO tu ensayo de 10 a 13. Nunca mezcles.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SALUD VISUAL</div>
+                <div class="card-title">E-Ink: ¿El futuro de los monitores?</div>
+                <div class="card-preview">Por qué los monitores de tinta electrónica (como el Kindle) están llegando a los escritorios de programadores...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>A diferencia de los monitores LED/OLED que disparan luz directamente a tus ojos, la tinta electrónica es reflectiva (como el papel). No emite luz, solo refleja la luz ambiente.</p>
+                    <p>Esto elimina casi por completo la fatiga visual. Aunque tienen baja tasa de refresco (no sirven para videos), para escribir código o leer documentos son la herramienta definitiva de salud ocular.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PSICOLOGÍA</div>
+                <div class="card-title">Ikigai: Tu razón de ser</div>
+                <div class="card-preview">El concepto de Okinawa para una vida larga y feliz. Encuentra el punto medio entre lo que amas y lo que el mundo necesita...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Muchos estudiantes sufren porque estudian algo que odian solo por dinero, o algo que aman pero que no tiene salida laboral. El Ikigai es la intersección de cuatro círculos:</p>
+                    <ol>
+                        <li>Lo que amas.</li>
+                        <li>Lo que se te da bien.</li>
+                        <li>Lo que el mundo necesita.</li>
+                        <li>Por lo que te pueden pagar.</li>
+                    </ol>
+                    <p>Tu misión no es solo estudiar, es encontrar ese centro.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">CULTURA</div>
+                <div class="card-title">La soledad de las grandes ciudades</div>
+                <div class="card-preview">El fenómeno "Honjok" en Corea del Sur: tribus de una sola persona. El Lofi como compañero...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Cada vez más jóvenes eligen vivir, comer y viajar solos. El estigma de la soledad está desapareciendo. Espacios como Desde Relax Station funcionan como "plazas públicas digitales" donde los solitarios se reúnen para estar solos, juntos.</p>
+                </div>
+            </div>
+
+             <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TÉCNICA</div>
+                <div class="card-title">El Palacio de la Memoria (Método Loci)</div>
+                <div class="card-preview">Cómo Sherlock Holmes recuerda todo. Usa el espacio físico para guardar información abstracta...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El cerebro humano tiene una memoria espacial increíble (recuerdas dónde dejaste las llaves o cómo es la casa de tu infancia). El Método Loci consiste en visualizar un lugar conocido y "colocar" los datos que quieres aprender en muebles específicos.</p>
+                    <p>Para recordar una lista, camina mentalmente por tu casa y ve recogiendo los datos.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTOICISMO</div>
+                <div class="card-title">Sympatheia: Todos estamos conectados</div>
+                <div class="card-preview">El concepto cosmológico de que somos parte de un todo mayor. Un antídoto contra el egoísmo...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Cuando te sientes abrumado por tus problemas personales, el estoicismo te invita a hacer "Zoom Out" (La vista desde arriba). Ver el planeta como un punto azul pálido.</p>
+                    <p>Tus problemas son reales, pero son pequeños en la escala del cosmos. Esto no es deprimente; es liberador. Te quita el peso del mundo de encima.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">GADGETS</div>
+                <div class="card-title">Noise Cancelling: ¿Es seguro usarlo todo el día?</div>
+                <div class="card-preview">Los audífonos de cancelación de ruido son mágicos, pero tienen un efecto secundario...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Si usas cancelación de ruido (ANC) 12 horas al día, puedes desarrollar hiperacusia (sensibilidad extrema al sonido) porque tu cerebro sube el volumen interno al no recibir input externo.</p>
+                    <p>Úsalos para estudiar, pero quítatelos al caminar o descansar para que tus oídos se recalibren con el sonido ambiente natural.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">REFLEXIÓN FINAL</div>
+                <div class="card-title">El mito de "Llegar"</div>
+                <div class="card-preview">"Seré feliz cuando me gradúe". "Seré feliz cuando tenga trabajo". Spoiler: No funciona así...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>La felicidad no es un destino, es una forma de viajar. Si no puedes encontrar un momento de paz y satisfacción ahora mismo, estudiando con una taza de café, no lo encontrarás cuando seas CEO.</p>
+                    <p>Aprende a amar el proceso, el "Grind", el momento presente. Eso es lo único que tienes.</p>
+                </div>
+            </div>
+
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SALUD MENTAL</div>
+                <div class="card-title">Niksen: El arte holandés de no hacer absolutamente nada</div>
+                <div class="card-preview">En una cultura obsesionada con la productividad, no hacer nada se siente como un pecado. Pero los holandeses saben algo que nosotros no...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Vivimos en la era del "Burnout". Incluso cuando descansamos, lo hacemos "productivamente": escuchamos un podcast educativo mientras corremos, o miramos documentales mientras comemos. Nuestro cerebro nunca se apaga realmente. Aquí es donde entra el concepto de <strong>Niksen</strong>.</p>
+                    <h2>¿Qué es Niksen?</h2>
+                    <p>A diferencia del Mindfulness (que requiere un enfoque activo en el presente), Niksen es literalmente la práctica de no hacer nada con ningún propósito. Es mirar por la ventana, ver las nubes pasar o simplemente sentarse en una silla sin música ni teléfono.</p>
+                    <h2>La ciencia detrás de la inactividad</h2>
+                    <p>Cuando practicas Niksen, activas la <strong>Red Neuronal por Defecto (DMN)</strong> del cerebro. Esta red es responsable de conectar ideas dispares, resolver problemas complejos en segundo plano y consolidar memorias. Es por eso que las mejores ideas se te ocurren en la ducha; es el único momento en que tu cerebro no está procesando información externa.</p>
+                    <blockquote>"La creatividad no nace de la presión, nace del espacio vacío."</blockquote>
+                    <p>En Desde Relax Station, recomendamos 10 minutos de Niksen por cada 2 horas de estudio. Apaga la pantalla, quítate los audífonos y simplemente "sé" durante un momento. Tu productividad se disparará al volver.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TÉCNICA AVANZADA</div>
+                <div class="card-title">La Técnica SQ3R: Cómo leer libros difíciles sin dormirte</div>
+                <div class="card-preview">Leer pasivamente es una pérdida de tiempo. Si tienes que estudiar un libro de texto denso, necesitas un sistema de ataque...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Todos hemos pasado por eso: lees tres páginas de un libro de historia o biología, y de repente te das cuenta de que no recuerdas ni una sola palabra. Tus ojos se movían, pero tu cerebro estaba apagado. La técnica SQ3R fue desarrollada en 1946 por el psicólogo Francis P. Robinson para combatir esto.</p>
+                    <h2>Los 5 Pasos del SQ3R</h2>
+                    <ol>
+                        <li><strong>Survey (Explorar):</strong> No leas. Escanea los títulos, subtítulos, gráficos y el resumen final. Crea un mapa mental de lo que vas a aprender.</li>
+                        <li><strong>Question (Preguntar):</strong> Convierte cada título en una pregunta. Si el título es "El Ciclo de Krebs", escribe "¿Qué es el ciclo de Krebs y por qué importa?".</li>
+                        <li><strong>Read (Leer):</strong> Ahora lee el texto, pero solo buscando la respuesta a tu pregunta. Esto convierte la lectura pasiva en una búsqueda activa del tesoro.</li>
+                        <li><strong>Recite (Recitar):</strong> Mira lejos del libro y responde la pregunta en voz alta con tus propias palabras.</li>
+                        <li><strong>Review (Repasar):</strong> Al día siguiente, revisa solo tus preguntas y trata de responderlas de nuevo.</li>
+                    </ol>
+                    <p>Este método es mentalmente agotador, pero garantiza que entiendas el material en una sola pasada, ahorrándote horas de relectura inútil.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SUEÑO & CIENCIA</div>
+                <div class="card-title">La vida media de la Cafeína: Por qué no puedes dormir a las 2 AM</div>
+                <div class="card-preview">Crees que ese café de las 5 PM ya no te afecta. Estás biológicamente equivocado y eso destruye tu fase REM...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>La cafeína tiene una "vida media" de aproximadamente 5 a 7 horas. Esto significa que si tomas una taza de café (100mg) a las 4:00 PM, a las 10:00 PM todavía tienes 50mg de cafeína activa en tu sangre. A las 3:00 AM, todavía tienes 25mg.</p>
+                    <h2>El asesino silencioso del sueño profundo</h2>
+                    <p>Incluso si logras quedarte dormido con cafeína en el sistema, la calidad de ese sueño es inferior. La cafeína bloquea los receptores de adenosina, impidiendo que tu cerebro entre en las fases más profundas del sueño Delta (reparación física). Te despiertas sintiéndote cansado, por lo que tomas más café, creando un ciclo de dependencia vicioso.</p>
+                    <p><strong>La Regla de Oro:</strong> Nada de cafeína después de las 12:00 PM o 2:00 PM como máximo. Si necesitas energía por la tarde, usa luz brillante, agua fría o una siesta energética de 20 minutos (sin café).</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTOICISMO APLICADO</div>
+                <div class="card-title">Premeditatio Malorum: La visualización negativa</div>
+                <div class="card-preview">Imagina que repruebas el examen. Imagina que pierdes tu trabajo. ¿Por qué imaginar lo peor te hace más feliz?...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>La ansiedad moderna proviene de la incertidumbre y el miedo al "qué pasaría si...". Los estoicos, como Séneca, tenían una cura radical: en lugar de huir del miedo, sumérgete en él.</p>
+                    <h2>El ejercicio mental</h2>
+                    <p>Todas las mañanas, dedica 2 minutos a imaginar que todo sale mal. Imagina que llegas tarde al examen. Imagina que se borra tu tesis. Luego, pregúntate: "¿Podría sobrevivir a esto?".</p>
+                    <p>La respuesta casi siempre es <strong>SÍ</strong>. Al visualizar el peor escenario, le quitas su poder. Te das cuenta de que el "monstruo" no es tan grande. Esto reduce la ansiedad de fondo y te permite trabajar con una calma inquebrantable, sabiendo que incluso en el peor caso, estarás bien.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">GESTIÓN DEL TIEMPO</div>
+                <div class="card-title">Ley de Pareto (80/20) aplicada al estudio universitario</div>
+                <div class="card-preview">El 80% de tus resultados proviene del 20% de tus esfuerzos. Deja de estudiar todo y empieza a estudiar lo que importa...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El economista Vilfredo Pareto notó que el 80% de la tierra en Italia pertenecía al 20% de la población. Esta distribución desigual se aplica a todo, incluido el estudio.</p>
+                    <p>En cualquier examen, el 80% de la nota vendrá del 20% del temario (los conceptos clave, las fórmulas maestras, los temas que el profesor repitió 5 veces). El error del novato es tratar de memorizar el 100% del libro con la misma intensidad.</p>
+                    <h2>Cómo aplicar el 80/20</h2>
+                    <ul>
+                        <li>Revisa exámenes de años anteriores: ¿Qué preguntas se repiten siempre? Ese es tu 20%.</li>
+                        <li>Identifica los conceptos "troncales": Si no entiendes esto, no entiendes nada. Dedica el 80% de tu tiempo ahí.</li>
+                        <li>Ignora los detalles triviales hasta que domines lo esencial.</li>
+                    </ul>
+                    <p>Estudiar inteligente no es un cliché, es una necesidad matemática.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">HISTORIA DEL LOFI</div>
+                <div class="card-title">La Psicología detrás del "Loop" Infinito</div>
+                <div class="card-preview">¿Por qué podemos escuchar el mismo beat de 4 compases durante 10 horas sin aburrirnos? La respuesta está en la predictibilidad...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>La música pop moderna está diseñada con "ganchos" (hooks), puentes y coros explosivos para captar tu atención. Eso es genial para una fiesta, pero terrible para estudiar. Cada cambio brusco en la música es una interrupción cognitiva.</p>
+                    <h2>El confort de la repetición</h2>
+                    <p>El Lofi Hip Hop se basa en loops cortos (bucles) que se repiten con variaciones mínimas. Esta estructura ultra-predecible permite que el cerebro "ignore" la música conscientemente, relegándola al fondo. Sin embargo, el ritmo constante actúa como un metrónomo para tus pensamientos, manteniéndote en un estado de flujo.</p>
+                    <p>Es el equivalente sonoro a un mantra de meditación. No distrae porque ya sabes lo que viene, creando un espacio seguro y estable donde tu mente puede trabajar sin sobresaltos.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">MINIMALISMO</div>
+                <div class="card-title">El Método KonMari para tu escritorio digital</div>
+                <div class="card-preview">Marie Kondo no es solo para ropa. Tu escritorio de Windows/Mac está lleno de archivos que "no te traen alegría"...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Mira tu escritorio ahora mismo. ¿Cuántos iconos hay? ¿Cuántas capturas de pantalla viejas? ¿Cuántos PDFs que descargaste y nunca leíste? Ese desorden digital genera ruido visual subconsciente.</p>
+                    <h2>La limpieza radical</h2>
+                    <p>Crea una carpeta llamada "ANTIGUO [AÑO]" y mueve TODO ahí. Empieza con el escritorio vacío. A partir de ahora, solo saca lo que realmente necesites.</p>
+                    <p>Un fondo de pantalla limpio, minimalista (quizás un paisaje lofi oscuro) y cero iconos pueden reducir tu ansiedad al encender la computadora en un 40%. Trata a tu entorno digital como un templo sagrado de trabajo, no como un basurero de archivos temporales.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">BIOMECÁNICA</div>
+                <div class="card-title">El Síndrome del Cuello de Texto (Text Neck)</div>
+                <div class="card-preview">Tu cabeza pesa 5kg. Cuando miras el celular hacia abajo, pesa 27kg. Estás destruyendo tu columna...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>La física es simple: cuanto más inclinas la cabeza hacia adelante, mayor es el par de fuerza sobre tus vértebras cervicales. A 60 grados de inclinación (la postura típica de WhatsApp), tu cuello soporta el peso de un niño de 8 años.</p>
+                    <h2>Consecuencias a largo plazo</h2>
+                    <p>Esto causa rectificación cervical, dolores de cabeza crónicos, hormigueo en los brazos y reducción de la capacidad pulmonar. La solución no es dejar el celular, es subirlo. Mantén la pantalla a la altura de los ojos. Sí, te verás un poco raro sosteniendo el teléfono alto, pero tu columna de 40 años te lo agradecerá.</p>
+                    <p>En el escritorio, usa un soporte para laptop o libros viejos para elevar tu monitor. La línea superior de la pantalla debe estar al nivel de tus ojos.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PSICOLOGÍA DEL COMPORTAMIENTO</div>
+                <div class="card-title">La Falacia del "Me siento motivado"</div>
+                <div class="card-preview">Esperar a tener ganas para estudiar es la receta del fracaso. La acción precede a la motivación, no al revés...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Creemos que el ciclo es: Inspiración -> Motivación -> Acción. Pero la neurociencia nos dice que es un bucle, y puedes entrar en cualquier punto. De hecho, el orden más común es: Acción -> Éxito -> Motivación.</p>
+                    <h2>La regla de los 5 minutos</h2>
+                    <p>No esperes a "sentirte bien" para empezar ese ensayo. Comprométete a hacerlo solo por 5 minutos. Es tan poco tiempo que tu cerebro no ofrece resistencia. Una vez que empiezas, la dopamina de "estar haciendo algo" se activa y la motivación aparece.</p>
+                    <p>Los profesionales no esperan a las musas; se ponen a trabajar y las musas los encuentran trabajando.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">APRENDIZAJE ACELERADO</div>
+                <div class="card-title">El Palacio de la Memoria: Memoriza listas infinitas</div>
+                <div class="card-preview">Desde Sherlock Holmes hasta los campeones mundiales de memoria. Cómo usar tu hipocampo espacial...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Los humanos somos terribles recordando datos abstractos (números, listas de palabras), pero somos excelentes recordando lugares. Si te pregunto qué hay en la entrada de tu casa, lo ves al instante. El método <strong>Loci</strong> hackea esta habilidad.</p>
+                    <h2>El procedimiento</h2>
+                    <p>Si tienes que memorizar una lista de compras (manzanas, leche, pan), imagina tu casa. En la puerta, visualiza una manzana gigante bloqueando la entrada. En el pasillo, imagina que el suelo es un río de leche. En el sofá, imagina que los cojines son hogazas de pan.</p>
+                    <p>Cuanto más absurda, violenta o sexual sea la imagen, más memorable será. Tu cerebro ama la novedad. Aplica esto a la anatomía, leyes o historia, y nunca olvidarás un dato.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTÉTICA LIMINAL</div>
+                <div class="card-title">Espacios Liminales y la nostalgia del Lofi</div>
+                <div class="card-preview">¿Por qué nos fascinan las fotos de centros comerciales vacíos o pasillos de hotel de noche?...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Un espacio liminal es un lugar de transición: un aeropuerto, una escuela de noche, una carretera vacía. Son lugares donde no se "está", sino por donde se "pasa". Cuando vemos estos lugares vacíos, sentimos una mezcla de comodidad e inquietud (kenopsia).</p>
+                    <p>La música Lofi a menudo actúa como la banda sonora de estos espacios mentales. Es música de transición, música de fondo para momentos en los que estás esperando que pase algo, o simplemente existiendo entre dos estados. Es la validación sonora de la soledad moderna.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">HERRAMIENTAS MENTALES</div>
+                <div class="card-title">La Navaja de Hanlon: Deja de enojarte</div>
+                <div class="card-preview">"Nunca atribuyas a la maldad lo que puede explicarse adecuadamente por la estupidez"...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Cuando alguien nos corta en el tráfico o un profesor nos califica mal, tendemos a pensar que es personal, que el mundo está en nuestra contra. Esto genera un estrés innecesario.</p>
+                    <p>La Navaja de Hanlon sugiere que, lo más probable, es que la persona esté distraída, cansada o simplemente sea incompetente, no malvada. Adoptar esta mentalidad te libera de la ira. Dejas de ser una víctima de una conspiración y te conviertes en un observador de la imperfección humana. Tu paz mental vale más que tener la razón.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">AUDIO</div>
+                <div class="card-title">Fatiga Auditiva: Por qué te duele la cabeza después de 4 horas</div>
+                <div class="card-preview">Escuchar música comprimida o a volumen alto agota tus recursos cerebrales. Cómo cuidar tus oídos...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Tus oídos no tienen párpados. Están siempre encendidos. Cuando escuchas música a través de audífonos durante horas, los pequeños músculos del oído medio se tensan para protegerte de frecuencias altas constantes (reflejo acústico).</p>
+                    <p>Además, si escuchas MP3 de baja calidad, tu cerebro tiene que trabajar extra para "rellenar" los datos de audio que faltan por la compresión, causando fatiga cognitiva. <strong>La Regla 60/60:</strong> Escucha al 60% del volumen máximo por no más de 60 minutos seguidos. Luego, dale a tus oídos 10 minutos de silencio total.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">MÉTODO WALT DISNEY</div>
+                <div class="card-title">Las 3 habitaciones de la creatividad</div>
+                <div class="card-preview">Disney no soñaba y criticaba a la vez. Separaba los procesos en habitaciones físicas diferentes...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El error número uno al escribir o crear es intentar editar mientras se crea. Eso es pisar el acelerador y el freno al mismo tiempo. Disney usaba tres roles separados:</p>
+                    <ol>
+                        <li><strong>El Soñador:</strong> Todo es posible. Sin límites. Lluvia de ideas loca.</li>
+                        <li><strong>El Realista:</strong> ¿Cómo hacemos que esto funcione? Logística y planificación.</li>
+                        <li><strong>El Crítico:</strong> ¿Qué falta? ¿Qué puede salir mal? Refinamiento.</li>
+                    </ol>
+                    <p>Nunca dejes que el Crítico entre en la habitación del Soñador. Si estás escribiendo un ensayo, escribe el primer borrador (Soñador) sin corregir ni una sola falta de ortografía. Solo cuando termines, invita al Crítico a corregir.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SALUD</div>
+                <div class="card-title">Termogénesis: El frío para la concentración</div>
+                <div class="card-preview">¿Te duermes estudiando? Baja la temperatura. Por qué las salas de examen siempre están frías...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El calor es un sedante natural. Dilata los vasos sanguíneos y relaja los músculos, señalando al cuerpo que es hora de descansar. El frío, por el contrario, es una señal de alerta.</p>
+                    <p>La exposición leve al frío aumenta la producción de norepinefrina en el cerebro, un neurotransmisor vital para la atención y el enfoque. Si estás luchando contra el sueño, no tomes más café; abre la ventana, quítate el suéter o lávate la cara con agua helada. Es un shock de claridad instantáneo.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PRODUCTIVIDAD</div>
+                <div class="card-title">La técnica del "Vómito de Palabras"</div>
+                <div class="card-preview">El perfeccionismo es el enemigo de lo hecho. Cómo escribir 1000 palabras en 30 minutos...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Enfrentarse a la página en blanco es paralizante porque queremos escribir la frase perfecta desde el principio. La técnica del "Vómito de Palabras" (o escritura libre) elimina esa presión.</p>
+                    <p>La regla es: <strong>No puedes dejar de escribir.</strong> Si no sabes qué decir, escribe "no sé qué decir" repetidamente hasta que surja una idea. Apaga el monitor si es necesario para no ver lo que escribes. El objetivo es generar materia prima. No puedes editar una página en blanco, pero puedes editar una página mala.</p>
+                </div>
+            </div>
+
+             <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PSICOLOGÍA</div>
+                <div class="card-title">Locus de Control: ¿Eres el piloto o el pasajero?</div>
+                <div class="card-preview">La diferencia fundamental entre las personas que se quejan y las que consiguen resultados...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El "Locus de Control" se refiere a dónde crees que reside el poder sobre tu vida.
+                    <ul>
+                        <li><strong>Locus Externo:</strong> "El profesor me reprobó", "Tuve mala suerte", "El examen fue difícil". Te sientes una víctima de las circunstancias.</li>
+                        <li><strong>Locus Interno:</strong> "No estudié lo suficiente", "No me preparé para esas preguntas". Asumes la responsabilidad.</li>
+                    </ul>
+                    <p>Tener un Locus Interno fuerte está correlacionado con mayor éxito académico y menor ansiedad. Incluso si algo no es tu culpa, asume la responsabilidad de arreglarlo.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTILO DE VIDA</div>
+                <div class="card-title">Minimalismo Financiero para Estudiantes</div>
+                <div class="card-preview">El estrés por dinero mata la creatividad. Cómo vivir mejor con menos cosas...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>No necesitas el último iPad para estudiar. No necesitas ropa de marca para ser aceptado. El minimalismo financiero no es ser tacaño, es gastar intencionalmente en lo que amas (experiencias, comida, educación) y cortar despiadadamente en lo que no te importa.</p>
+                    <p>La regla de las 24 horas: Si quieres comprar algo online, déjalo en el carrito 24 horas. El 90% de las veces, el impulso emocional desaparecerá y te darás cuenta de que no lo necesitabas.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SOCIAL</div>
+                <div class="card-title">Eres el promedio de las 5 personas con las que te juntas</div>
+                <div class="card-preview">Jim Rohn tenía razón. Si tus amigos no estudian, tú tampoco lo harás. La ósmosis social...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Los humanos somos criaturas de manada. Copiamos subconscientemente los hábitos, el lenguaje y las ambiciones de quienes nos rodean. Si tus amigos se la pasan quejándose y procrastinando, necesitarás una fuerza de voluntad sobrehumana para no hacer lo mismo.</p>
+                    <p>No tienes que abandonar a tus amigos, pero busca activamente grupos de estudio o comunidades online (como Desde Relax Station) donde la norma sea el crecimiento y el enfoque. Normaliza el éxito en tu entorno.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">FUTURISMO</div>
+                <div class="card-title">El futuro de la música generada por IA</div>
+                <div class="card-preview">¿Podrá una máquina crear Lofi con alma? El debate ético y artístico de la década...</div>
+                <div class="read-btn">LEER ENSAYO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Ya existen IAs que generan "música infinita" para estudiar. Técnicamente son perfectas. Pero, ¿pueden transmitir la melancolía humana? El arte es la transmisión de una emoción de un humano a otro a través de un medio.</p>
+                    <p>En Desde Relax Station creemos que la imperfección humana es insustituible. Un algoritmo puede imitar el sonido de la lluvia, pero no puede entender lo que se siente estar triste mirando por la ventana un domingo por la tarde. Por eso, siempre priorizaremos a los artistas humanos.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PSICOLOGÍA DEL SUEÑO</div>
+                <div class="card-title">Procrastinación por Venganza a la hora de dormir</div>
+                <div class="card-preview">¿Te quedas despierto hasta las 3 AM scrolleando sin razón, aunque te mueras de sueño? No es insomnio, es rebelión...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>La "Revenge Bedtime Procrastination" es un fenómeno psicológico donde las personas que no tienen control sobre su vida diurna se niegan a dormir temprano para recuperar una sensación de libertad en la noche.</p>
+                    <h2>La rebelión silenciosa</h2>
+                    <p>Si trabajas o estudias 12 horas al día haciendo lo que otros te dicen, tu cerebro siente que le han robado el día. La noche es el único momento que es "tuyo". Irse a dormir se siente como rendirse y aceptar que mañana empezará otro ciclo de esclavitud.</p>
+                    <p>La solución no es disciplina, es <strong>placer diurno</strong>. Debes integrar pequeños momentos de ocio y libertad DURANTE el día (ver un video, escuchar música, caminar) para que tu cerebro no llegue a la noche desesperado por tiempo libre.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TÉCNICA DE ESTUDIO</div>
+                <div class="card-title">Interleaving: Por qué mezclar materias es mejor que enfocarse en una</div>
+                <div class="card-preview">Estudiar matemáticas 4 horas seguidas es un error. La ciencia del "Interleaving" demuestra que el caos controlado mejora la retención...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>La intuición nos dice que debemos dominar el Tema A antes de pasar al Tema B ("Blocking"). Pero la neurociencia dice lo contrario. El cerebro aprende por contraste y asociación.</p>
+                    <h2>Cómo practicar el Interleaving</h2>
+                    <p>En lugar de hacer: AAAA - BBBB - CCCC, haz: ABC - BCA - CAB.</p>
+                    <p>Al mezclar tipos de problemas (ej: integrales, derivadas y álgebra) en una sola sesión, obligas a tu cerebro a identificar qué estrategia usar en cada caso. Esto simula un examen real, donde las preguntas no vienen ordenadas por capítulo. Es más difícil y frustrante al principio, pero los resultados a largo plazo son un 70% superiores.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SOCIOLOGÍA</div>
+                <div class="card-title">El concepto del "Tercer Lugar" (The Third Place)</div>
+                <div class="card-preview">Tu casa es el primer lugar. Tu trabajo/escuela es el segundo. ¿Por qué te sientes solo? Porque te falta el tercero...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El sociólogo Ray Oldenburg acuñó este término. El Tercer Lugar es un espacio neutral donde la gente se reúne sin obligaciones: cafeterías, bibliotecas, parques, gimnasios. Son el corazón de la comunidad y la salud mental.</p>
+                    <p>En la era digital, estos lugares físicos están desapareciendo o se han vuelto caros. <strong>Desde Relax Station</strong> aspira a ser tu "Tercer Lugar Digital". Un espacio donde no se te exige nada, donde puedes estar acompañado en silencio, ver a otros estudiar y sentirte parte de algo más grande sin salir de tu habitación.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PRODUCTIVIDAD</div>
+                <div class="card-title">La falacia del costo hundido (Sunk Cost Fallacy)</div>
+                <div class="card-preview">¿Sigues estudiando una carrera que odias solo porque ya llevas 3 años? Eso es una trampa mental...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Nuestro cerebro odia perder. Si ya invertimos tiempo, dinero o esfuerzo en algo, tendemos a seguir haciéndolo para "que no haya sido en vano", incluso si nos hace infelices.</p>
+                    <p>La realidad es que el tiempo pasado ya se fue. No lo recuperarás siguiendo en el camino equivocado. Pregúntate: "Si empezara hoy de cero, ¿elegiría esto?". Si la respuesta es no, tienes permiso para renunciar. Renunciar a tiempo es una victoria estratégica, no un fracaso.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SALUD MENTAL</div>
+                <div class="card-title">Trastorno Afectivo Estacional (SAD): La tristeza del invierno</div>
+                <div class="card-preview">Cuando hay menos luz solar, tu serotonina cae. Por qué te sientes deprimido en días nublados...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>La luz solar regula nuestro reloj biológico. En invierno, la falta de luz hace que el cerebro produzca exceso de melatonina (sueño) y poca serotonina (felicidad).</p>
+                    <h2>Hackeando el invierno</h2>
+                    <p>1. <strong>Lámparas de fototerapia:</strong> 10,000 lux por la mañana simulan el sol.<br>
+                    2. <strong>Vitamina D3:</strong> El suplemento esencial si no sales mucho.<br>
+                    3. <strong>Ambiente Lofi Cálido:</strong> Escuchar música acogedora ("Cozy") y ver imágenes de chimeneas o cafeterías cálidas puede tener un efecto placebo emocional, engañando al cerebro para sentirse "abrigado".</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">CULTURA DIGITAL</div>
+                <div class="card-title">Frutiger Aero vs. Lofi: La batalla estética</div>
+                <div class="card-preview">La nostalgia de los 2000 (Windows Vista, peces, burbujas) frente a la nostalgia analógica del Lofi...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Internet se mueve por ciclos de nostalgia de 20 años. Ahora mismo, la estética "Frutiger Aero" (futurismo optimista, verde y azul brillante, tecnología humanista de 2005) está regresando.</p>
+                    <p>Mientras que el Lofi busca refugio en el pasado analógico (casetes, polvo), Frutiger Aero busca refugio en un futuro digital utópico que nunca llegó. Ambas son formas válidas de escapismo. ¿Tu escritorio es minimalista oscuro (Lofi) o brillante y futurista (Aero)? Tu entorno define tu estado de ánimo.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESTUDIO</div>
+                <div class="card-title">La curva de aprendizaje y el "Valle de la Desesperación"</div>
+                <div class="card-preview">Al principio todo es divertido. Luego apesta. Luego eres un experto. Cómo sobrevivir a la fase media...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El Efecto Dunning-Kruger explica que al principio tenemos mucha confianza porque ignoramos lo difícil que es el tema ("Monte de la Ignorancia"). Luego, aprendemos un poco y nos damos cuenta de todo lo que NO sabemos. Ahí caemos en el "Valle de la Desesperación".</p>
+                    <p>El 90% de las personas abandonan aquí. Si te sientes abrumado y tonto estudiando un tema nuevo, felicidades: estás en el valle. La única salida es seguir caminando. La confianza real viene después.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">HÁBITOS</div>
+                <div class="card-title">Fricción: El secreto para dejar los malos hábitos</div>
+                <div class="card-preview">Si quieres dejar de usar el celular, no uses fuerza de voluntad. Usa la pereza a tu favor...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Los humanos somos vagos por naturaleza. Hacemos lo que es fácil. Si tu celular está en tu mano, lo usarás. Si tienes que levantarte, caminar a otra habitación y sacarlo de un cajón cerrado con llave para usarlo, probablemente no lo harás.</p>
+                    <h2>Diseño de entorno</h2>
+                    <p>Aumenta la fricción para lo malo (desenchufa la TV, borra las apps, esconde el control). Reduce la fricción para lo bueno (deja el libro abierto en el escritorio, deja la ropa de deporte lista). Haz que lo correcto sea lo más fácil de hacer.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">NEUROCIENCIA</div>
+                <div class="card-title">Carga Cognitiva: Por qué no puedes estudiar con el escritorio sucio</div>
+                <div class="card-preview">Tu cerebro procesa todo lo que ves, aunque no te des cuenta. El desorden consume RAM mental...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>La Teoría de la Carga Cognitiva establece que tu memoria de trabajo es limitada. Tienes unos pocos "slots" de procesamiento. Si tu entorno visual es caótico, parte de esos slots se gastan en "ignorar" el desorden.</p>
+                    <p>Esto te deja con menos potencia para resolver ecuaciones o escribir ensayos. Un escritorio minimalista no es una preferencia estética, es una optimización de hardware biológico.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">CREATIVIDAD</div>
+                <div class="card-title">Pensamiento Difuso vs. Pensamiento Enfocado</div>
+                <div class="card-preview">¿Atascado en un problema? Deja de intentar resolverlo. Vete a caminar...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El cerebro tiene dos modos. El <strong>Modo Enfocado</strong> es un rayo láser: intenso, directo, lógico. El <strong>Modo Difuso</strong> es un reflector amplio: relajado, asociativo, creativo.</p>
+                    <p>Cuando te bloqueas, es porque estás demasiado enfocado (Efecto Einstellung). Necesitas activar el modo difuso para ver el panorama general. Dalí solía dormir con una cuchara en la mano para despertar justo cuando su cerebro entraba en modo difuso y capturar las ideas. Tú solo necesitas una ducha o una caminata.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">FILOSOFÍA</div>
+                <div class="card-title">Wu Wei: El arte del esfuerzo sin esfuerzo</div>
+                <div class="card-preview">El concepto taoísta de fluir con el río en lugar de nadar contra él. Aplicado a exámenes...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Wu Wei no significa pereza. Significa acción alineada. Un maestro de artes marciales no usa fuerza bruta; usa el impulso del oponente. Un estudiante maestro no se "mata" estudiando la noche anterior; crea un sistema diario que hace que estudiar sea natural.</p>
+                    <p>Cuando estás en "La Zona" (Flow State), estás practicando Wu Wei. No sientes fricción, el tiempo desaparece. Nuestra música busca inducir este estado mental.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">TECNOLOGÍA</div>
+                <div class="card-title">Jardines Digitales (Digital Gardens)</div>
+                <div class="card-preview">Deja de escribir "posts" y empieza a plantar "semillas". Una nueva forma de gestionar tu conocimiento...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Un blog tradicional es cronológico: lo viejo desaparece. Un Jardín Digital es topográfico: las ideas crecen y se conectan con el tiempo.</p>
+                    <p>En lugar de publicar un ensayo perfecto, publicas una nota imperfecta (semilla). Con el tiempo, vuelves, la editas, agregas enlaces y la conviertes en un árbol. Webs como la de Desde Relax Station son jardines: siempre cambiando, siempre creciendo, nunca "terminadas".</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SALUD</div>
+                <div class="card-title">La postura de poder (Power Posing)</div>
+                <div class="card-preview">Amy Cuddy demostró que pararse como Superman durante 2 minutos cambia tu química hormonal...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Tu mente afecta tu cuerpo, pero tu cuerpo también afecta tu mente. Si te sientas encorvado, te sientes deprimido e inseguro. Si ocupas espacio, abres el pecho y levantas la barbilla, tu testosterona sube y tu cortisol baja.</p>
+                    <p>Antes de entrar a un examen oral o una entrevista de trabajo, ve al baño y haz una postura de poder. Engaña a tu cerebro para que sienta confianza.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">PRODUCTIVIDAD</div>
+                <div class="card-title">La regla del 1-3-5</div>
+                <div class="card-preview">Una lista de tareas infinita es desmoralizante. Limítate a 9 cosas por día...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Cada día, comprométete a lograr:</p>
+                    <ul>
+                        <li><strong>1 Tarea Grande:</strong> Lo más importante (El sapo).</li>
+                        <li><strong>3 Tareas Medianas:</strong> Cosas necesarias que requieren tiempo.</li>
+                        <li><strong>5 Tareas Pequeñas:</strong> Rápidas, de mantenimiento (emails, lavar platos).</li>
+                    </ul>
+                    <p>Esta estructura es realista y flexible. Te da la satisfacción de tachar muchas cosas (las pequeñas) mientras aseguras progreso en lo vital (la grande).</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">CURIOSIDADES</div>
+                <div class="card-title">¿Por qué vemos la misma serie una y otra vez?</div>
+                <div class="card-preview">Ver "The Office" por quinta vez no es aburrimiento, es una búsqueda de seguridad emocional...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Se llaman "Comfort Shows". Para personas con ansiedad, ver una serie nueva es estresante porque no saben qué va a pasar (incertidumbre). Ver algo que ya conoces de memoria es relajante porque tu cerebro puede predecir cada línea.</p>
+                    <p>Es el mismo principio del Lofi: loops predecibles que calman la amígdala. Es un abrazo auditivo y visual.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">FINANZAS</div>
+                <div class="card-title">El factor Latte: ¿Realmente importa?</div>
+                <div class="card-preview">Los gurús te dicen que no compres café. La matemática dice que te enfoques en ganar más, no en gastar menos...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Ahorrar $3 dólares en un café no te hará millonario. La fuerza de voluntad es un recurso limitado. Si gastas toda tu energía privándote de pequeños placeres, no tendrás energía para negociar tu salario, aprender una nueva habilidad o invertir.</p>
+                    <p>Cómprate el café, disfruta el momento Lofi, y usa esa cafeína para construir un negocio o estudiar mejor.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">ESCRITURA</div>
+                <div class="card-title">Kill your darlings (Mata a tus amados)</div>
+                <div class="card-preview">El consejo más difícil para cualquier creador. A veces tienes que borrar tu mejor párrafo...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>A veces escribimos una frase hermosa, inteligente y poética, pero que no sirve para el propósito del texto. Nos aferramos a ella por ego. "Mata a tus amados" significa tener el coraje de eliminar lo bueno para dejar espacio a lo necesario.</p>
+                    <p>La edición despiadada es lo que separa a los aficionados de los profesionales. En la música Lofi, esto significa quitar instrumentos. El silencio es tan importante como la nota.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">SUEÑO</div>
+                <div class="card-title">Yoga Nidra (NSDR)</div>
+                <div class="card-preview">Descanso Profundo Sin Dormir. Cómo recuperar 3 horas de sueño en 20 minutos...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Popularizado por Andrew Huberman como NSDR (Non-Sleep Deep Rest). Es una técnica de escaneo corporal guiado que lleva tu cerebro a ondas Theta (ensoñación) sin dormirte realmente.</p>
+                    <p>Aumenta la dopamina en el cuerpo estriado y acelera la neuroplasticidad (aprendizaje) si se hace justo después de estudiar. Busca guías en YouTube o en nuestra sección de audio.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">MINIMALISMO</div>
+                <div class="card-title">Mobiliario Fantasma</div>
+                <div class="card-preview">Mesas de acrílico y vidrio. Cómo hacer que una habitación pequeña se sienta enorme...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>Si estudias en un dormitorio pequeño, el desorden visual te puede claustrofobiar. Usar muebles transparentes o del mismo color que la pared reduce el peso visual.</p>
+                    <p>Cuanto más "aire" veas, más espacio sentirá tu mente para expandirse. Tu entorno físico moldea tu pensamiento.</p>
+                </div>
+            </div>
+
+            <div class="blog-card" onclick="openReader(this)">
+                <div class="card-cat">MOTIVACIÓN</div>
+                <div class="card-title">El día uno o un día</div>
+                <div class="card-preview">"Un día haré eso". Esa es la mentira más grande. Convierte "un día" en el "Día Uno"...</div>
+                <div class="read-btn">LEER ARTÍCULO COMPLETO</div>
+                <div class="full-text-data">
+                    <p>El momento perfecto no existe. Siempre estarás cansado, siempre estarás ocupado, siempre tendrás miedo. La única diferencia entre tú y la persona que admiras es que ellos empezaron cuando no estaban listos.</p>
+                    <p>Empieza sucio. Empieza mal. Empieza pequeño. Pero empieza hoy. Desde Relax Station comenzó como una carpeta en una laptop vieja, y míranos ahora.</p>
+                </div>
+            </div>
+
+
+            </div> <div style="text-align:center; padding:50px; color:#666;">
+            
+        </div>
+    </div>
+
+    <script>
+        // 1. LÓGICA DEL BUSCADOR
+        function filterBlog() {
+            let input = document.getElementById('searchInput').value.toUpperCase();
+            let cards = document.getElementsByClassName('blog-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].querySelector('.card-title').innerText;
+                let cat = cards[i].querySelector('.card-cat').innerText;
+                if (title.toUpperCase().indexOf(input) > -1 || cat.toUpperCase().indexOf(input) > -1) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+
+        // 2. LÓGICA DEL LECTOR (ABRIR ARTÍCULO)
+        function openReader(element) {
+            // Extraer info del DIV clicado
+            let title = element.querySelector('.card-title').innerText;
+            let cat = element.querySelector('.card-cat').innerText;
+            let content = element.querySelector('.full-text-data').innerHTML;
+
+            // Rellenar el Overlay
+            document.getElementById('reader-title').innerText = title;
+            document.getElementById('reader-cat').innerText = cat;
+            document.getElementById('reader-body').innerHTML = content;
+
+            // Mostrar Overlay
+            document.getElementById('reader-overlay').style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Evitar scroll de fondo
+
+            // Generar Recomendados (Simulado: toma 3 cards aleatorios del grid)
+            let recGrid = document.getElementById('rec-grid');
+            recGrid.innerHTML = "";
+            let allCards = document.getElementsByClassName('blog-card');
+            for(let i=0; i<3; i++) {
+                let randomCard = allCards[Math.floor(Math.random() * allCards.length)].cloneNode(true);
+                randomCard.onclick = function() { closeReader(); openReader(allCards[Math.floor(Math.random() * allCards.length)]); }; // Hack simple
+                recGrid.appendChild(randomCard);
+            }
+        }
+
+        // 3. CERRAR LECTOR
+        function closeReader() {
+            document.getElementById('reader-overlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
