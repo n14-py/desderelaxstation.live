@@ -2,407 +2,598 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Desde Relax Station | Radio Lofi 24/7</title>
-    <meta name="description" content="Radio Lofi online para estudiar y relajarse. Fundada en 2024. Escucha música sin interrupciones.">
-    <meta name="theme-color" content="#000000">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
+    <title>Desde Relax Station | Radio Lofi 24/7 para Estudiar, Dormir y Calmar Ansiedad</title>
+    
+    <meta name="description" content="Escucha Radio Lofi online en vivo 24/7. La mejor música para concentrarse, estudiar, trabajar y combatir el insomnio. Tu refugio digital de Lofi Hip Hop y Jazz Hop sin interrupciones.">
+    
+    <meta name="keywords" content="radio lofi, musica para estudiar, lofi hip hop, musica para dormir, calmar ansiedad, focus music, radio online, lofi girl, jazz hop, beats relajantes, desde relax station, musica de fondo, productividad">
+    
+    <meta name="author" content="Desde Relax Station">
+    <meta name="robots" content="index, follow"> <meta name="theme-color" content="#000000">
+    
+    <link rel="canonical" href="https://desderelaxstation.live/">
+    
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <meta property="og:type" content="music.radio_station">
+    <meta property="og:title" content="🔴 Radio Lofi 24/7 | Desde Relax Station">
+    <meta property="og:description" content="Sintoniza ahora. Música para desconectar del caos y conectar con tu mente.">
+    <meta property="og:url" content="https://desderelaxstation.live/">
+    <meta property="og:image" content="https://desderelaxstation.live/image/logo.png"> <meta property="og:site_name" content="Desde Relax Station">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "RadioStation",
+      "name": "Desde Relax Station",
+      "url": "https://desderelaxstation.live",
+      "image": "https://desderelaxstation.live/image/logo.png",
+      "description": "Estación de radio Lofi 24/7 dedicada a la productividad, el estudio y la salud mental.",
+      "genre": "Lofi Hip Hop",
+      "areaServed": "Global",
+      "sameAs": [
+        "https://www.instagram.com/desderelaxstation/",
+        "https://www.youtube.com/@DesdeRelaxStation"
+      ]
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@100;300;400;600;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@100;300;400;600;800&family=Cinzel:wght@500&family=VT323&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* --- 1. ESTILOS BASE (Black & White) --- */
+        /* ... AQUÍ VA TODO TU CSS QUE YA TIENES ... */
+        /* ... NO NECESITAS CAMBIAR EL CSS, SOLO PEGA EL HEAD NUEVO ... */
+        /* =========================================
+           1. CORE STYLES & VARIABLES
+           ========================================= */
         :root {
-            --bg: #050505;
-            --text: #ffffff;
-            --dim: #444;
-            --border: 1px solid #222;
-            --font-main: 'Inter', sans-serif;
+            --bg: #030303;
+            --surface: #0a0a0a;
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-dim: #888888;
+            --accent: #ffffff;
+            --font-ui: 'Inter', sans-serif;
             --font-mono: 'Space Mono', monospace;
+            --font-pixel: 'VT323', monospace;
+            --font-serif: 'Cinzel', serif;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        
+        html { scroll-behavior: smooth; }
         
         body {
             background-color: var(--bg);
-            color: var(--text);
-            font-family: var(--font-main);
+            color: var(--text-main);
+            font-family: var(--font-ui);
             line-height: 1.6;
             overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
         }
 
-        a { color: inherit; text-decoration: none; transition: 0.3s; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
         
-        /* UTILIDADES */
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-        .mono { font-family: var(--font-mono); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        /* Utilidades */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .mono { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 1px; }
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+        
+        /* Botones Custom */
         .btn {
-            display: inline-block; padding: 15px 35px; border: 1px solid #fff;
-            background: transparent; color: #fff; font-family: var(--font-mono);
-            cursor: pointer; transition: 0.3s; text-transform: uppercase; font-weight: bold;
-            font-size: 0.9rem; margin-top: 20px;
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 14px 30px; 
+            border: 1px solid var(--text-main);
+            background: transparent; color: var(--text-main);
+            font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;
+            cursor: pointer; transition: all 0.3s ease;
+            position: relative; overflow: hidden;
+            text-transform: uppercase;
         }
-        .btn:hover { background: #fff; color: #000; }
+        .btn::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 0%; height: 100%;
+            background: #fff; transition: 0.3s; z-index: -1;
+        }
+        .btn:hover { color: #000; }
+        .btn:hover::after { width: 100%; }
 
-        /* --- 2. EFECTO FILM GRAIN (TV ANTIGUA) --- */
+        /* =========================================
+           2. INTRO ANIMATION (CINE-MODE)
+           ========================================= */
+        #intro-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 10000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        
+        .intro-text {
+            font-family: var(--font-mono); font-size: 1.5rem; color: #fff;
+            overflow: hidden; white-space: nowrap; border-right: 2px solid #fff;
+            animation: typing 2s steps(30, end), blink-caret 0.75s step-end infinite;
+            margin-bottom: 20px;
+        }
+        
+        .intro-bar-container {
+            width: 200px; height: 2px; background: #222; margin-top: 10px;
+            position: relative; overflow: hidden;
+        }
+        .intro-bar {
+            width: 0%; height: 100%; background: #fff;
+            animation: loading 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #fff; } }
+        @keyframes loading { 0% { width: 0; } 50% { width: 60%; } 100% { width: 100%; } }
+        @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+
+        /* =========================================
+           3. FILM GRAIN & FX
+           ========================================= */
         #film-grain {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; /* Deja pasar los clicks a la web */
-            z-index: 9000;
-            opacity: 0.08; /* Un poco más visible */
+            pointer-events: none; z-index: 9000; opacity: 0.07;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-            display: block; /* Activo por defecto */
         }
-        
-        .toggle-grain-btn {
-            cursor: pointer; border: 1px solid #333; padding: 5px 10px; font-size: 0.7rem; color: #666;
-            text-transform: uppercase; display: inline-flex; align-items: center; gap: 5px;
-        }
-        .toggle-grain-btn.active { color: #fff; border-color: #fff; }
 
-        /* --- 3. MODO RELOJ (FULLSCREEN) --- */
+        /* =========================================
+           4. CLOCK OVERLAY (VARIADO)
+           ========================================= */
         #clock-overlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: #000; z-index: 9999;
             flex-direction: column; justify-content: center; align-items: center;
-            text-align: center; cursor: pointer;
+            text-align: center; cursor: pointer; user-select: none;
         }
-        /* Nueva fuente más fina para el reloj */
-        #clock-time { font-family: 'Inter', sans-serif; font-weight: 100; font-size: 18vw; line-height: 0.9; letter-spacing: -5px; }
-        #clock-date { font-family: var(--font-mono); font-size: 1rem; color: #666; margin-top: 20px; text-transform: uppercase; letter-spacing: 3px; }
         
+        /* Estilo 1: Moderno */
+        .clock-style-1 #clock-time { font-family: 'Inter', sans-serif; font-weight: 100; font-size: 18vw; letter-spacing: -5px; }
+        .clock-style-1 #clock-date { font-family: var(--font-mono); letter-spacing: 3px; }
+
+        /* Estilo 2: Pixel Retro */
+        .clock-style-2 #clock-time { font-family: 'VT323', monospace; font-size: 25vw; color: #0f0; text-shadow: 0 0 10px #0f0; }
+        .clock-style-2 #clock-date { font-family: 'VT323', monospace; font-size: 2rem; color: #0f0; }
+
+        /* Estilo 3: Elegante Serif */
+        .clock-style-3 #clock-time { font-family: 'Cinzel', serif; font-size: 15vw; color: #ddd; }
+        .clock-style-3 #clock-date { font-family: 'Cinzel', serif; font-size: 1.2rem; font-style: italic; color: #888; }
+
         .clock-hint { 
-            position: absolute; bottom: 50px; font-size: 0.8rem; color: #444; 
-            opacity: 1; transition: opacity 1s ease-out; /* Animación de desvanecimiento */
+            position: absolute; bottom: 40px; font-size: 0.7rem; color: #444; 
+            font-family: var(--font-mono); animation: pulse 2s infinite;
         }
-        .clock-hint.fade-out { opacity: 0; }
+        @keyframes pulse { 0% { opacity: 0.3; } 50% { opacity: 1; } 100% { opacity: 0.3; } }
 
-        /* --- 4. HEADER & HERO --- */
+        /* =========================================
+           5. HEADER & NAV
+           ========================================= */
         header {
-            position: fixed; top: 0; left: 0; width: 100%;
-            background: rgba(5,5,5,0.9); backdrop-filter: blur(8px);
-            border-bottom: var(--border); z-index: 100; padding: 15px 0;
+            position: fixed; top: 0; left: 0; width: 100%; height: 70px;
+            background: rgba(3, 3, 3, 0.85); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border); z-index: 100;
+            display: flex; align-items: center;
         }
-        .nav-flex { display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-weight: 900; letter-spacing: -1px; font-size: 1.1rem; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; width: 100%; }
         
-        /* Menú desktop */
-        .desktop-nav { display: flex; gap: 20px; align-items: center; }
-        .desktop-nav a { font-size: 0.85rem; color: #888; }
-        .desktop-nav a:hover { color: #fff; }
+        .logo-img { height: 40px; width: auto; filter: grayscale(1) brightness(2); } 
+        /* Si no carga la imagen, usa texto */
+        .logo-text { font-family: 'Cinzel', serif; font-weight: 700; color: #fff; letter-spacing: 1px; display: none; }
+        
+        .desktop-menu { display: flex; gap: 30px; }
+        .desktop-menu a { font-family: var(--font-mono); font-size: 0.8rem; color: #888; }
+        .desktop-menu a:hover { color: #fff; }
 
+        .mobile-toggle { display: none; color: #fff; font-size: 1.2rem; cursor: pointer; }
+
+        /* =========================================
+           6. HERO SECTION
+           ========================================= */
         .hero {
-            min-height: 100vh; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; text-align: center;
-            border-bottom: var(--border); padding: 80px 20px;
+            min-height: 100vh; padding-top: 70px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; position: relative;
         }
-        .hero h1 {
-            font-size: clamp(2.5rem, 8vw, 6rem);
-            line-height: 1; font-weight: 900; letter-spacing: -2px;
-            margin: 20px 0;
+        .hero::before {
+            content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1; pointer-events: none;
         }
 
-        /* --- 5. SECCIONES COMUNES --- */
-        section { padding: 80px 0; border-bottom: var(--border); }
-        .section-title { font-size: 2rem; margin-bottom: 40px; font-family: var(--font-mono); border-left: 4px solid #fff; padding-left: 15px;}
-
-        /* --- 6. LISTA DE CANCIONES --- */
-        .track-list {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1px; background: #222; border: 1px solid #222;
-        }
-        .track-item {
-            background: #080808; padding: 15px 20px;
-            display: flex; justify-content: space-between; align-items: center;
-            transition: 0.2s;
-        }
-        .track-item:hover { background: #151515; }
-
-        /* --- 7. BLOG PREVIEW --- */
-        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .blog-card { 
-            border: 1px solid #222; padding: 30px; background: #080808; transition: 0.3s;
-        }
-        .blog-card:hover { border-color: #555; transform: translateY(-5px); }
-        .blog-date { font-family: var(--font-mono); font-size: 0.7rem; color: #666; margin-bottom: 10px; }
-        .blog-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 15px; }
-        .blog-link { font-family: var(--font-mono); font-size: 0.8rem; border-bottom: 1px solid #444; padding-bottom: 2px; }
-
-        /* --- 8. OPINIONES --- */
-        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
-        .review-card { background: #0a0a0a; padding: 25px; border: 1px solid #222; }
-        .stars { color: #fff; font-size: 0.8rem; margin-bottom: 15px; }
-
-        /* --- 9. PLAYER STICKY --- */
-        .sticky-player {
-            position: fixed; bottom: 0; left: 0; width: 100%;
-            background: rgba(0,0,0,0.95); border-top: 1px solid #333;
-            padding: 15px 20px; z-index: 950;
-            display: flex; justify-content: space-between; align-items: center;
-            backdrop-filter: blur(10px); transition: transform 0.3s;
-        }
-        .sticky-player.closed { transform: translateY(100%); }
+        .hero-tag { border: 1px solid #333; padding: 5px 15px; border-radius: 20px; font-size: 0.7rem; color: #666; margin-bottom: 20px; }
         
-        .close-player-btn {
-            position: absolute; top: -15px; right: 10px;
-            background: #000; border: 1px solid #333; color: #fff;
-            width: 30px; height: 30px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; font-size: 0.8rem;
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 7rem); line-height: 0.95; font-weight: 800;
+            letter-spacing: -3px; margin-bottom: 30px;
+            background: linear-gradient(180deg, #fff 0%, #666 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p { max-width: 500px; color: var(--text-dim); margin-bottom: 40px; font-size: 1rem; }
+
+        /* =========================================
+           7. TRACKLIST (SCROLLABLE)
+           ========================================= */
+        section { padding: 100px 0; border-bottom: 1px solid var(--border); }
+        .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+        .section-title { font-family: 'Cinzel', serif; font-size: 2rem; }
+        
+        .track-window {
+            height: 400px; overflow-y: auto;
+            border: 1px solid var(--border); background: var(--surface);
+        }
+        /* Custom Scrollbar */
+        .track-window::-webkit-scrollbar { width: 5px; }
+        .track-window::-webkit-scrollbar-thumb { background: #333; }
+        
+        .track-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 20px; border-bottom: 1px solid #111;
+            transition: 0.2s; cursor: pointer;
+        }
+        .track-row:hover { background: #1a1a1a; padding-left: 25px; }
+        .track-row.playing { background: #fff; color: #000; }
+        .track-row i { opacity: 0; transition: 0.2s; }
+        .track-row:hover i { opacity: 1; }
+
+        /* =========================================
+           8. BLOG GRID
+           ========================================= */
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .blog-card {
+            background: var(--surface); border: 1px solid var(--border);
+            padding: 30px; transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .blog-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: #fff; transform: scaleX(0); transform-origin: left; transition: 0.4s;
+        }
+        .blog-card:hover { transform: translateY(-5px); border-color: #333; }
+        .blog-card:hover::before { transform: scaleX(1); }
+        
+        .blog-date { font-size: 0.7rem; color: #555; margin-bottom: 10px; }
+        .blog-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 15px; line-height: 1.2; }
+        .blog-snip { color: #888; font-size: 0.9rem; margin-bottom: 20px; }
+
+        /* =========================================
+           9. SUPER PLAYER (VISUALIZER)
+           ========================================= */
+        .sticky-player {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 700px;
+            background: rgba(10, 10, 10, 0.9); backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 60px; padding: 15px 35px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 900; box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .sticky-player.minimized { transform: translateX(-50%) translateY(150%); }
+
+        .player-info { display: flex; align-items: center; gap: 15px; }
+        .player-img { 
+            width: 50px; height: 50px; border-radius: 50%; overflow: hidden; 
+            border: 2px solid #333; animation: spin 10s linear infinite; animation-play-state: paused;
+        }
+        .player-img.spinning { animation-play-state: running; }
+        
+        .player-controls { display: flex; align-items: center; gap: 20px; }
+        .play-btn-round {
+            width: 50px; height: 50px; border-radius: 50%; background: #fff; color: #000;
+            border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; transition: 0.2s;
+        }
+        .play-btn-round:hover { transform: scale(1.1); }
+
+        /* VISUALIZER BARS (Simulated) */
+        .visualizer {
+            display: flex; align-items: flex-end; gap: 2px; height: 25px; margin-right: 20px;
+        }
+        .bar {
+            width: 3px; background: #fff; border-radius: 2px;
+            height: 5px; transition: height 0.1s ease;
         }
 
-        @media (max-width: 600px) {
-            .sticky-player { flex-direction: column; gap: 15px; padding-bottom: 30px; }
-            .volume-bar { width: 100%; }
-            .desktop-nav { display: none; } /* Ocultar menú en móvil para simplificar, o poner icono */
-        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
 
-        .ad-space { 
-            width: 100%; height: 100px; background: #0a0a0a; 
-            display: flex; align-items: center; justify-content: center;
-            color: #333; font-family: monospace; border: 1px dashed #222;
-            margin: 40px 0;
+        /* MÓVIL */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
+            .sticky-player { 
+                width: 100%; bottom: 0; left: 0; transform: none; border-radius: 0; 
+                padding: 15px 20px; border-left: none; border-right: none; border-bottom: none;
+            }
+            .visualizer { display: none; } /* Ocultar visualizador en móvil para espacio */
+            .desktop-menu { display: none; }
+            .mobile-toggle { display: block; }
+            .sticky-player.minimized { transform: translateY(100%); }
+            
+            /* Menú móvil desplegable */
+            .mobile-menu-overlay {
+                position: fixed; top: 70px; left: 0; width: 100%; height: 0;
+                background: #000; overflow: hidden; transition: 0.3s;
+                display: flex; flex-direction: column; align-items: center; justify-content: center;
+                gap: 30px; z-index: 99;
+            }
+            .mobile-menu-overlay.open { height: calc(100vh - 70px); }
+            .mobile-link { font-size: 1.5rem; font-family: 'Cinzel', serif; }
         }
     </style>
 </head>
 <body>
 
+    <div id="intro-overlay">
+        <div class="intro-text">DESDE RELAX STATION...</div>
+        <div class="intro-bar-container">
+            <div class="intro-bar"></div>
+        </div>
+    </div>
+
     <div id="film-grain"></div>
 
-    <div id="clock-overlay" onclick="closeClock()">
+    <div id="clock-overlay" class="clock-style-1" onclick="changeClockStyle()">
         <div id="clock-time">00:00</div>
-        <div id="clock-date">Cargando fecha...</div>
-        <div class="clock-hint mono" id="clockHint">TOCA LA PANTALLA PARA SALIR</div>
+        <div id="clock-date">CARGANDO FECHA...</div>
+        <div class="clock-hint">CLICK PARA CAMBIAR ESTILO | ESC PARA SALIR</div>
     </div>
 
     <header>
-        <div class="container nav-flex">
-            <div class="logo">DESDE RELAX STATION</div>
-            <nav class="desktop-nav">
-                <a href="#tracks" class="mono">Música</a>
-                <a href="#blog" class="mono">Blog</a>
-                <a href="#reviews" class="mono">Opiniones</a>
-                <div class="toggle-grain-btn active" onclick="toggleGrain(this)" id="grainBtn">
-                    <i class="fas fa-tv"></i> FX
-                </div>
+        <div class="container header-content">
+            <a href="#" class="logo-link">
+                <img src="image/logo.png" alt="Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                <div class="logo-text">RELAX STATION</div>
+            </a>
+
+            <nav class="desktop-menu">
+                <a href="#tracks" class="mono">RADIO</a>
+                <a href="#blog" class="mono">LECTURA</a>
+                <a href="#about" class="mono">NOSOTROS</a>
+                <a href="#" onclick="openClock()" class="mono" style="border: 1px solid #333; padding: 5px 10px; border-radius: 4px;">RELOJ</a>
             </nav>
+
+            <div class="mobile-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
         </div>
     </header>
 
+    <div class="mobile-menu-overlay" id="mobileMenu">
+        <a href="#tracks" class="mobile-link" onclick="toggleMobileMenu()">RADIO</a>
+        <a href="#blog" class="mobile-link" onclick="toggleMobileMenu()">BLOG</a>
+        <a href="#" onclick="openClock(); toggleMobileMenu()" class="mobile-link">MODO RELOJ</a>
+    </div>
+
     <section class="hero">
-        <div class="mono" style="color: #666; margin-bottom: 20px;">EST. 29 DIC 2024</div>
+        <div class="hero-tag mono">TRANSMISIÓN EN VIVO 24/7</div>
         <h1>RELAX.<br>FOCUS.<br>REPEAT.</h1>
-        <p style="color: #999; max-width: 500px; margin-bottom: 30px;">
-            Tu espacio seguro en internet. Música Lofi 24/7 sin distracciones, diseñada para trabajar, estudiar o simplemente existir.
-        </p>
+        <p class="mono">Tu refugio digital contra el caos. Sintoniza tu mente.</p>
         
         <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
-            <button class="btn" onclick="togglePlay()" id="heroPlayBtn"><i class="fas fa-play"></i> INICIAR RADIO</button>
-            <button class="btn" onclick="openClock()" style="border-color: #666;"><i class="fas fa-clock"></i> MODO RELOJ</button>
-        </div>
-    </section>
-
-    <section id="about">
-        <div class="container">
-            <h2 class="section-title">Nuestra Historia</h2>
-            <div style="background: #080808; padding: 40px; border: 1px solid #222;">
-                <p style="color: #ccc; font-size: 1.1rem; margin-bottom: 20px;">
-                    <strong>Desde Relax Station</strong> nació el <strong>29 de Diciembre de 2024</strong>. Lo que comenzó como una pequeña lista de reproducción para evitar el insomnio, se transformó en una señal de radio global.
-                </p>
-                <p style="color: #888;">
-                    En un mundo lleno de ruido, notificaciones y estrés, creamos este rincón monocromático para que puedas "apagar" el mundo exterior y encender tu concentración.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section id="blog">
-        <div class="container">
-            <h2 class="section-title">Bitácora (Blog)</h2>
-            <div class="blog-grid">
-                <div class="blog-card" onclick="window.location.href='desderelaxstationblog.html#article-1'">
-                    <div class="blog-date">14 ENE 2026</div>
-                    <div class="blog-title">El arte de no hacer nada</div>
-                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 20px;">Cómo el Lofi ayuda a reducir la ansiedad en estudiantes...</p>
-                    <span class="blog-link">LEER MÁS -></span>
-                </div>
-                <div class="blog-card" onclick="window.location.href='desderelaxstationblog.html#article-2'">
-                    <div class="blog-date">02 ENE 2026</div>
-                    <div class="blog-title">Técnica Pomodoro + Lofi</div>
-                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 20px;">La combinación perfecta para sesiones de Deep Work...</p>
-                    <span class="blog-link">LEER MÁS -></span>
-                </div>
-                <div class="blog-card" onclick="window.location.href='desderelaxstationblog.html'">
-                    <div class="blog-date">28 DIC 2025</div>
-                    <div class="blog-title">Nuestros Inicios</div>
-                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 20px;">La historia completa detrás de la estación...</p>
-                    <span class="blog-link">LEER MÁS -></span>
-                </div>
-            </div>
-            <div style="text-align: center; margin-top: 40px;">
-                <a href="desderelaxstationblog.html" class="btn" style="font-size: 0.8rem;">VER TODOS LOS ARTÍCULOS</a>
-            </div>
+            <button class="btn" onclick="togglePlay()">
+                <i class="fas fa-play"></i> INICIAR RADIO
+            </button>
+            <button class="btn" onclick="window.location.href='desderelaxstationblog.html'" style="border-color: #333; color: #888;">
+                EXPLORAR BLOG
+            </button>
         </div>
     </section>
 
     <section id="tracks">
         <div class="container">
-            <h2 class="section-title">Discografía Oficial</h2>
-            <div class="track-list" id="trackListContainer">
+            <div class="section-header">
+                <div>
+                    <div class="mono" style="color: #666;">COLECCIÓN</div>
+                    <h2 class="section-title">Discografía</h2>
                 </div>
-            <div style="text-align: center; margin-top: 40px;">
-                <a href="https://open.spotify.com/intl-es/artist/7J4Rf0Q97OcDjg3kmBXSRj" target="_blank" class="mono" style="border-bottom: 1px solid #fff;">VER PERFIL COMPLETO EN SPOTIFY <i class="fas fa-external-link-alt"></i></a>
+                <div class="mono" style="font-size: 0.7rem;">SCROLL PARA VER MÁS <i class="fas fa-arrow-down"></i></div>
+            </div>
+
+            <div class="track-window" id="trackContainer">
+                </div>
+        </div>
+    </section>
+
+
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Sobre Nosotros</h2>
+                <div class="mono" style="font-size: 0.7rem;">EST. 29 DIC 2024</div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; align-items: center;">
+                
+                <div>
+                    <h3 style="font-family: 'Cinzel', serif; font-size: 1.5rem; margin-bottom: 20px;">Refugio Digital</h3>
+                    <p style="font-size: 1rem; margin-bottom: 20px; color: #ccc; line-height: 1.8;">
+                        <strong>Desde Relax Station</strong> nació como una respuesta al ruido del mundo moderno. Lo que comenzó como una simple playlist para combatir el insomnio se transformó en una señal de radio global que nunca duerme.
+                    </p>
+                    <p style="color: #666; margin-bottom: 25px; font-size: 0.95rem;">
+                        Somos un espacio monocromático diseñado para que recuperes tu capacidad de atención. Sin anuncios estridentes, sin colores saturados. Solo tú y la música.
+                    </p>
+                    
+                    <div style="border-left: 2px solid #fff; padding-left: 20px;">
+                        <p class="mono" style="font-size: 0.8rem; color: #fff;">"SILENCIO VISUAL, PAZ AUDITIVA."</p>
+                    </div>
+                </div>
+
+                <div style="background: var(--surface); border: 1px solid var(--border); padding: 30px; position: relative;">
+                    <div style="position: absolute; top: -1px; left: -1px; width: 10px; height: 10px; border-top: 2px solid #fff; border-left: 2px solid #fff;"></div>
+                    <div style="position: absolute; bottom: -1px; right: -1px; width: 10px; height: 10px; border-bottom: 2px solid #fff; border-right: 2px solid #fff;"></div>
+
+                    <ul style="list-style: none;">
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #222; padding-bottom: 15px; margin-bottom: 15px;">
+                            <span class="mono" style="color: #666;">ESTADO DEL SERVIDOR</span>
+                            <span class="mono" style="color: #0f0;">● ONLINE 100%</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #222; padding-bottom: 15px; margin-bottom: 15px;">
+                            <span class="mono" style="color: #666;">GENERO</span>
+                            <span style="font-weight: 600;">LOFI / JAZZ HOP / AMBIENT</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between; border-bottom: 1px solid #222; padding-bottom: 15px; margin-bottom: 15px;">
+                            <span class="mono" style="color: #666;">UBICACIÓN</span>
+                            <span>PARAGUAY / ASUNCIÓN</span>
+                        </li>
+                        <li style="display: flex; justify-content: space-between;">
+                            <span class="mono" style="color: #666;">MISIÓN</span>
+                            <span>PRODUCTIVIDAD & SUEÑO</span>
+                        </li>
+                    </ul>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <section id="reviews">
+
+    <section id="blog">
         <div class="container">
-            <h2 class="section-title">Comunidad</h2>
-            <div class="reviews-grid">
-                <div class="review-card">
-                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p style="color: #ccc; font-size: 0.9rem;">"La mejor web para estudiar medicina. Me salvó el semestre."</p>
-                    <div class="mono" style="color: #666; margin-top: 15px;">- Carlos M.</div>
-                </div>
-                <div class="review-card">
-                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p style="color: #ccc; font-size: 0.9rem;">"Me encanta que sea negra y simple. No cansa la vista."</p>
-                    <div class="mono" style="color: #666; margin-top: 15px;">- Sofia L.</div>
-                </div>
-                <div class="review-card">
-                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p style="color: #ccc; font-size: 0.9rem;">"La función del reloj pantalla completa es una genialidad."</p>
-                    <div class="mono" style="color: #666; margin-top: 15px;">- David R.</div>
-                </div>
+            <div class="section-header">
+                <h2 class="section-title">Bitácora</h2>
+                <a href="desderelaxstationblog.html" class="mono" style="font-size: 0.8rem;">VER TODO -></a>
+            </div>
+            
+            <div class="blog-grid">
+                <article class="blog-card" onclick="window.location.href='desderelaxstationblog.html#el-nacimiento-de-desde-relax-station'">
+                    <div class="blog-date mono">25 ENE 2026</div>
+                    <h3 class="blog-title">El Nacimiento de Desde Relax Station</h3>
+                    <p class="blog-snip">La historia de cómo una simple playlist se convirtió en una señal de radio global...</p>
+                    <div class="mono" style="font-size: 0.7rem; color: #fff;">LEER ARTÍCULO</div>
+                </article>
+
+                <article class="blog-card" onclick="window.location.href='desderelaxstationblog.html#por-que-el-lofi-calma-la-ansiedad'">
+                    <div class="blog-date mono">10 ENE 2026</div>
+                    <h3 class="blog-title">¿Por qué el Lofi calma la ansiedad?</h3>
+                    <p class="blog-snip">Ciencia detrás de los beats lentos y cómo afectan tus ondas cerebrales...</p>
+                    <div class="mono" style="font-size: 0.7rem; color: #fff;">LEER ARTÍCULO</div>
+                </article>
+                
+                <article class="blog-card" onclick="window.location.href='desderelaxstationblog.html#rutina-nocturna-para-dormir-en-10-minutos'">
+                    <div class="blog-date mono">05 ENE 2026</div>
+                    <h3 class="blog-title">Rutina nocturna para dormir</h3>
+                    <p class="blog-snip">10 minutos antes de dormir pueden cambiar tu descanso para siempre...</p>
+                    <div class="mono" style="font-size: 0.7rem; color: #fff;">LEER ARTÍCULO</div>
+                </article>
             </div>
         </div>
     </section>
 
-    <footer style="padding: 40px 0; text-align: center; border-top: var(--border);">
+    <footer style="padding: 50px 0; border-top: 1px solid #222; text-align: center;">
         <div class="container">
-            <div class="logo" style="margin-bottom: 20px;">DESDE RELAX STATION</div>
-            <div style="font-size: 1.5rem; margin-bottom: 20px;">
-                <a href="https://open.spotify.com/intl-es/artist/7J4Rf0Q97OcDjg3kmBXSRj" style="margin: 0 10px;"><i class="fab fa-spotify"></i></a>
-                <a href="https://www.youtube.com/@DesdeRelaxStation" style="margin: 0 10px;"><i class="fab fa-youtube"></i></a>
-                <a href="https://www.instagram.com/desderelaxstation/" style="margin: 0 10px;"><i class="fab fa-instagram"></i></a>
+            <img src="image/logo.png" alt="Logo Footer" style="width: 50px; opacity: 0.5; margin-bottom: 20px;">
+            <div style="font-size: 1.5rem; margin-bottom: 20px; color: #888;">
+                <a href="#" style="margin: 0 10px;"><i class="fab fa-spotify"></i></a>
+                <a href="#" style="margin: 0 10px;"><i class="fab fa-youtube"></i></a>
+                <a href="#" style="margin: 0 10px;"><i class="fab fa-instagram"></i></a>
             </div>
-            <p class="mono" style="color: #555; font-size: 0.7rem;">© 2026 DESDE RELAX STATION. TODOS LOS DERECHOS RESERVADOS.</p>
+            <p class="mono" style="color: #444; font-size: 0.7rem;">© 2026 DESDE RELAX STATION. ASUNCIÓN, PARAGUAY.</p>
         </div>
     </footer>
 
-    <div class="sticky-player" id="stickyPlayer">
-        <button class="close-player-btn" onclick="closePlayer()">X</button>
-        
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <div style="width: 40px; height: 40px; background: #222; display: flex; align-items: center; justify-content: center;">
-                <i class="fas fa-broadcast-tower" style="color: #fff;"></i>
+    <div class="sticky-player" id="mainPlayer">
+        <div class="player-info">
+            <div class="player-img" id="diskImage">
+                <img src="image/logo.png" alt="Disk" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
-            <div>
-                <div class="mono" style="font-size: 0.7rem; color: #888;">EN VIVO</div>
-                <div style="font-weight: bold;">Radio Relax Station</div>
+            <div style="line-height: 1.2;">
+                <div class="mono" style="font-size: 0.65rem; color: #0f0; margin-bottom: 2px;">● EN VIVO</div>
+                <div style="font-weight: 700; font-size: 0.9rem;">Radio Relax Station</div>
             </div>
         </div>
 
-        <div style="display: flex; align-items: center; gap: 20px; width: 100%; max-width: 400px; justify-content: flex-end;">
-            <button onclick="togglePlay()" style="background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer;">
+        <div class="player-controls">
+            <div class="visualizer" id="visualizer">
+                </div>
+
+            <button class="play-btn-round" onclick="togglePlay()">
                 <i class="fas fa-play" id="playIcon"></i>
             </button>
-            <input type="range" min="0" max="1" step="0.1" value="0.8" onchange="setVolume(this.value)" style="width: 100px; accent-color: #fff;">
         </div>
     </div>
 
+    <audio id="audioStream" preload="none">
+        <source src="https://zn1radios.desdeparaguay.net/transrelax/transrelax/playlist.m3u8" type="application/x-mpegURL">
+        <source src="https://zn1radios.desdeparaguay.net/transrelax/transrelax/icecast.audio" type="audio/mpeg">
+    </audio>
+
     <script>
-        // 1. REPRODUCTOR DE RADIO
-        const streamUrl = "https://zn1radios.desdeparaguay.net/transrelax/transrelax/playlist.m3u8?k=fd830b05408988cd2a5745b999b8e79037bfec803a142accf983dc4155bd176b&exp=1762730177"; // <--- PON TU URL AQUÍ
-        const audio = new Audio(streamUrl);
+        /* =========================================
+           JAVASCRIPT "X10" ENGINE
+           ========================================= */
+
+        // 1. INTRO ANIMATION LOGIC (MEMORIA)
+        window.addEventListener('load', () => {
+            const intro = document.getElementById('intro-overlay');
+            const introPlayed = sessionStorage.getItem('introPlayed');
+
+            if (introPlayed) {
+                // Si ya se vio, ocultar INMEDIATAMENTE
+                intro.style.display = 'none';
+            } else {
+                // Si es la primera vez, ejecutar animación
+                setTimeout(() => {
+                    intro.style.animation = 'fadeOut 1s forwards';
+                    setTimeout(() => {
+                        intro.style.display = 'none';
+                        sessionStorage.setItem('introPlayed', 'true'); // Guardar en memoria
+                    }, 1000);
+                }, 3000); // Duración de la intro
+            }
+        });
+
+        // 2. AUDIO & VISUALIZER ENGINE
+        const audio = document.getElementById('audioStream');
+        const playIcon = document.getElementById('playIcon');
+        const diskImage = document.getElementById('diskImage');
+        const visualizer = document.getElementById('visualizer');
         let isPlaying = false;
+        let visualizerInterval;
+
+        // Generar barras del visualizador (20 barras)
+        for(let i=0; i<20; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'bar';
+            visualizer.appendChild(bar);
+        }
 
         function togglePlay() {
-            const icon = document.getElementById('playIcon');
-            const heroBtn = document.getElementById('heroPlayBtn');
-            
             if (isPlaying) {
                 audio.pause();
-                icon.classList.remove('fa-pause'); icon.classList.add('fa-play');
-                heroBtn.innerHTML = '<i class="fas fa-play"></i> INICIAR RADIO';
+                playIcon.className = 'fas fa-play';
+                diskImage.classList.remove('spinning');
+                stopVisualizer();
             } else {
-                audio.load();
-                audio.play().catch(e => console.log("Error audio:", e));
-                icon.classList.remove('fa-play'); icon.classList.add('fa-pause');
-                heroBtn.innerHTML = '<i class="fas fa-pause"></i> PAUSAR RADIO';
-                
-                // Si el player estaba cerrado, lo abrimos al dar play
-                document.getElementById('stickyPlayer').classList.remove('closed');
+                audio.play().catch(e => console.error("Error reproducción:", e));
+                playIcon.className = 'fas fa-pause';
+                diskImage.classList.add('spinning');
+                startVisualizer();
             }
             isPlaying = !isPlaying;
         }
 
-        function setVolume(vol) { audio.volume = vol; }
-        
-        function closePlayer() {
-            document.getElementById('stickyPlayer').classList.add('closed');
+        function startVisualizer() {
+            const bars = document.querySelectorAll('.bar');
+            visualizerInterval = setInterval(() => {
+                bars.forEach(bar => {
+                    // Altura aleatoria
+                    const h = Math.floor(Math.random() * 20) + 5; 
+                    bar.style.height = h + 'px';
+                });
+            }, 100);
         }
 
-        // 2. EFECTO FILM GRAIN (TV)
-        function toggleGrain(btnElement) {
-            const grain = document.getElementById('film-grain');
-            if(grain.style.display === 'none') {
-                grain.style.display = 'block';
-                if(btnElement) btnElement.classList.add('active');
-            } else {
-                grain.style.display = 'none';
-                if(btnElement) btnElement.classList.remove('active');
-            }
+        function stopVisualizer() {
+            clearInterval(visualizerInterval);
+            const bars = document.querySelectorAll('.bar');
+            bars.forEach(bar => bar.style.height = '5px'); // Reset
         }
 
-        // 3. RELOJ PANTALLA COMPLETA
-        let hintTimeout;
-
-        function openClock() {
-            const overlay = document.getElementById('clock-overlay');
-            const hint = document.getElementById('clockHint');
-            
-            overlay.style.display = 'flex';
-            
-            // Mostrar hint y programar su desaparición
-            hint.classList.remove('fade-out');
-            clearTimeout(hintTimeout);
-            hintTimeout = setTimeout(() => {
-                hint.classList.add('fade-out');
-            }, 4000); // 4 segundos y desaparece
-
-            // Entrar en Fullscreen
-            const elem = document.documentElement;
-            if (elem.requestFullscreen) { elem.requestFullscreen(); }
-            updateClock();
-        }
-
-        function closeClock() {
-            document.getElementById('clock-overlay').style.display = 'none';
-            if (document.exitFullscreen) { document.exitFullscreen(); }
-        }
-
-        function updateClock() {
-            const now = new Date();
-            // Hora
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            document.getElementById('clock-time').innerText = `${hours}:${minutes}`;
-            
-            // Fecha
-            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('clock-date').innerText = now.toLocaleDateString('es-ES', options);
-            
-            if(document.getElementById('clock-overlay').style.display === 'flex') {
-                requestAnimationFrame(updateClock);
-            }
-        }
-
-        // 4. LISTA DE CANCIONES (DATA REAL - 1 SOLA VEZ)
-        const realTracks = [
+        // 3. TRACKLIST GENERATOR (LINK ÚNICO PARA TODOS)
+const tracks = [
             "Murmullo Cian", "Domingo de Neblina", "Reloj de Nubes", "Círculos de Té", 
             "Recuerdos Pixelados", "Bossa en Saturno", "Abrazos que no Llegan", "Eco de Silencio",
             "Jazz para una Planta", "Lofi entre Libros", "2:14 AM en Marte", "Bosque en Modo Avión",
@@ -440,24 +631,69 @@
             "Radio Frecuencia", "Señal de Radio", "Interferencia Cósmica", "Agujero Negro",
             "Materia Oscura", "Energía Estática", "Campo Magnético", "Aurora Boreal"
         ];
+        
+        const trackContainer = document.getElementById('trackContainer');
+        const universalLink = "https://open.spotify.com/intl-es/artist/7J4Rf0Q97OcDjg3kmBXSRj"; // Tu link solicitado
 
-        const container = document.getElementById('trackListContainer');
-        const universalLink = "https://open.spotify.com/intl-es/artist/7J4Rf0Q97OcDjg3kmBXSRj";
-
-        realTracks.forEach((title, index) => {
+        tracks.forEach((t, i) => {
             const div = document.createElement('div');
-            div.className = 'track-item';
+            div.className = 'track-row';
             div.innerHTML = `
-                <div style="display: flex; align-items: center; gap: 15px; overflow: hidden;">
-                    <span class="mono" style="color: #444;">${String(index + 1).padStart(3, '0')}</span>
-                    <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${title}</span>
-                </div>
-                <i class="fas fa-play" style="font-size: 0.8rem; color: #444;"></i>
+                <div class="mono" style="font-size:0.8rem; width: 30px;">${i+1}</div>
+                <div style="flex-grow:1; font-weight:600;">${t}</div>
+                <i class="fas fa-play"></i>
             `;
-            // Al hacer clic, abre Spotify
-            div.onclick = () => window.open(universalLink, '_blank');
-            container.appendChild(div);
+            // Al hacer clic, redirige al enlace que pediste
+            div.onclick = () => {
+                window.open(universalLink, '_blank');
+            };
+            trackContainer.appendChild(div);
         });
+
+        // 4. CLOCK SYSTEM (Multi-estilo)
+        let clockStyles = ['clock-style-1', 'clock-style-2', 'clock-style-3'];
+        let currentStyleIndex = 0;
+
+        function openClock() {
+            const overlay = document.getElementById('clock-overlay');
+            overlay.style.display = 'flex';
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            }
+            updateClock();
+        }
+
+        function changeClockStyle() {
+            const overlay = document.getElementById('clock-overlay');
+            overlay.classList.remove(clockStyles[currentStyleIndex]);
+            currentStyleIndex = (currentStyleIndex + 1) % clockStyles.length;
+            overlay.classList.add(clockStyles[currentStyleIndex]);
+        }
+
+        // Salir con ESC
+        document.addEventListener('keydown', (e) => {
+            if(e.key === "Escape") {
+                document.getElementById('clock-overlay').style.display = 'none';
+            }
+        });
+
+        function updateClock() {
+            const now = new Date();
+            const timeStr = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+            const dateStr = now.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+            
+            document.getElementById('clock-time').innerText = timeStr;
+            document.getElementById('clock-date').innerText = dateStr;
+            
+            if(document.getElementById('clock-overlay').style.display === 'flex') {
+                requestAnimationFrame(updateClock);
+            }
+        }
+
+        // 5. MOBILE MENU
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
 
     </script>
 </body>
